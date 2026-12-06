@@ -89,17 +89,27 @@
   .proof dt { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.2rem; }
   .proof dd { color: var(--text); font-size: 0.9rem; line-height: 1.45; }
   @media (max-width: 760px) { .proof { grid-template-columns: minmax(0, 1fr); } }
+  .card-fig { width: 100%; height: auto; background: #ffffff; border-radius: 4px; display: block; }
+  .avail { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.78rem; color: var(--text-mid); margin-top: 1.4rem; }
+  .avail b { color: var(--accent); font-weight: 500; }
+  .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .principles div { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; min-width: 0; }
+  .principles h3 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 1.2rem; color: var(--white); margin-bottom: 0.6rem; }
+  .principles p { color: var(--text-mid); font-size: 0.9rem; font-weight: 300; line-height: 1.7; }
+  .lede { color: var(--text-mid); font-weight: 300; max-width: 65ch; margin: -1.2rem 0 2rem; line-height: 1.75; }
+  @media (max-width: 760px) { .principles { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 </head>
 <body>
 <nav aria-label="Sections"><a class="nav-logo" href="#top">clovers.akitoye</a>
-<ul class="nav-links"><li><a href="#roche">Roche</a></li><li><a href="#projects">Projects</a></li><li><a href="#background">Background</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<ul class="nav-links"><li><a href="#roche">Roche</a></li><li><a href="#how">How I work</a></li><li><a href="#projects">Projects</a></li><li><a href="#background">Background</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <div class="hero" id="top"><div class="hero-inner">
 <div class="hero-tag">Pharmacist · MSc AI for Healthcare · Roche Pharma Technical Quality</div>
 <h1>Pharmacist building <em>clinical AI.</em></h1>
 <p class="hero-bio">I trained as a pharmacist in Nigeria, across hospital wards, a national medical store and a pharmaceutical inspectorate. I finished an MSc in AI for Healthcare at the University of Hull in 2026, and I build AI tools for pharmaceutical quality teams at Roche. In every project, I test whether the model is doing what its score says it is doing.</p>
 <div class="hero-cta"><a href="#projects" class="btn btn-primary">See the projects</a><a href="cv.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Download CV</a><a href="https://github.com/maryclovers" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a><a href="https://www.linkedin.com/in/cloversakitoye" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a></div>
+<p class="avail"><b>Available from January 2027.</b> Based in Hull and open to relocating, including to Basel.</p>
 <dl class="proof"><div><dt>Now</dt><dd>Pharma Technical Quality intern at Roche</dd></div><div><dt>MSc</dt><dd>AI as a Medical Device, 85%</dd></div><div><dt>Dissertation</dt><dd>Vision-language model for 3D chest CT</dd></div></dl>
 </div></div>
 <hr class="divider">
@@ -109,9 +119,16 @@
 <div class="pill-row"><span class="pill">Google Workspace</span><span class="pill">System instruction design</span><span class="pill">GxP</span><span class="pill">Quality and regulatory</span><span class="pill">User acceptance testing</span></div>
 <p class="note">Project details, documents and colleagues are not described here, in line with Roche&#x27;s confidentiality rules.</p></div></section>
 <hr class="divider">
+<section id="how"><p class="section-label">How I work</p><h2 class="section-title">Check before release.</h2>
+<p class="lede">Pharmacy taught me that nothing reaches a patient until someone has checked it against the evidence. I hold AI work to the same standard.</p>
+<div class="principles"><div><h3>Controls before claims</h3><p>I test whether a model is using its input before I trust its score. On my dissertation, a model trained on blank images matched the real ones, which showed the score was coming from the language model.</p></div>
+<div><h3>Every number traceable</h3><p>Each result on this page states its test set and denominator, and links to the code that produced it. Negative results are reported as results.</p></div>
+<div><h3>People make the regulated decisions</h3><p>The assistant I built at Roche declines GxP decisions, such as batch release, and points the user to the responsible role. The AI prepares the evidence, and a qualified person decides.</p></div></div></section>
+<hr class="divider">
 <section id="projects"><p class="section-label">Portfolio</p><h2 class="section-title">Projects and what they showed.</h2>
 <div class="projects-grid"><a href="https://github.com/maryclovers/chest-ct-report-generation" target="_blank" rel="noopener" class="project-card">
 <span class="card-status">MSc dissertation · 2026</span>
+<img class="card-fig" src="img/dissertation-real-vs-blank.webp" width="724" height="371" loading="lazy" alt="Bar chart of test BLEU-4 for real scans and blank input across the ResNet-34, VGG-16 and Med3D encoders. The blank-input bars sit in the same range as the real-scan bars.">
 <div class="card-title">Structured radiology reports from 3D chest CT</div>
 <p class="card-desc"><b>Question.</b> Can a vision-language model write a structured chest CT report, and is it reading the scan?</p>
 <p class="card-desc"><b>Built.</b> Frozen ResNet-34, VGG-16 and Med3D encoders, a Q-Former-style bridge and BioGPT-Large with LoRA, trained on an NVIDIA A100. Blank-input and shuffled-scan controls, three seeds and a paired bootstrap.</p>
@@ -120,6 +137,7 @@
 <div class="card-link">github.com/maryclovers/chest-ct-report-generation</div></a>
 <a href="https://github.com/maryclovers/tcga-glioma-grading" target="_blank" rel="noopener" class="project-card">
 <span class="card-status">AI as a Medical Device · module mark 85%</span>
+<img class="card-fig" src="img/glioma-roc.webp" width="1048" height="784" loading="lazy" alt="ROC curves for logistic regression, random forest, SVM and Gaussian Naive Bayes, with AUC between 0.875 and 0.909.">
 <div class="card-title">Glioma grade from tumour mutations</div>
 <p class="card-desc"><b>Question.</b> Can a small gene panel separate low-grade glioma from glioblastoma without missing the aggressive cases?</p>
 <p class="card-desc"><b>Built.</b> A leak-free scikit-learn pipeline on 861 TCGA patients, four model families, threshold analysis, and an MHRA and NHS deployment strategy.</p>
@@ -128,6 +146,7 @@
 <div class="card-link">github.com/maryclovers/tcga-glioma-grading</div></a>
 <a href="https://github.com/maryclovers/wbc-breast-cancer-classification" target="_blank" rel="noopener" class="project-card">
 <span class="card-status">AI as a Medical Device · module mark 85%</span>
+<img class="card-fig" src="img/wbc-pca.webp" width="662" height="499" loading="lazy" alt="PCA scatter plot of the Wisconsin breast cancer data, with benign and malignant cases forming two overlapping clusters.">
 <div class="card-title">Breast cancer classification workflow</div>
 <p class="card-desc"><b>Question.</b> How far can a disciplined workflow push sensitivity on a small diagnostic dataset?</p>
 <p class="card-desc"><b>Built.</b> Imbalance handling, feature selection, Naive Bayes, random forest, SVM and a small PyTorch network, with cross-validation and GridSearchCV.</p>
@@ -136,6 +155,7 @@
 <div class="card-link">github.com/maryclovers/wbc-breast-cancer-classification</div></a>
 <a href="https://github.com/maryclovers/medical-image-processing" target="_blank" rel="noopener" class="project-card">
 <span class="card-status">Medical Imaging and AI · 2026</span>
+<img class="card-fig" src="img/mri-he-vs-clahe.webp" width="1048" height="383" loading="lazy" alt="The same sagittal T1 brain MRI after bilateral denoising, after global histogram equalisation and after CLAHE.">
 <div class="card-title">Brain MRI image processing case study</div>
 <p class="card-desc"><b>Question.</b> Which classical processing steps improve a T1 brain MRI with a focal lesion, and which only appear to?</p>
 <p class="card-desc"><b>Built.</b> Denoising, CLAHE, Otsu thresholding, Canny edges and morphology, each step measured with SNR, CNR, PSNR and SSIM. Plus five labs on CT, MRI, radiography and microscopy.</p>
