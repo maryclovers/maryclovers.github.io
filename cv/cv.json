@@ -1,0 +1,112 @@
+{
+  "name": "Clovers Akitoye",
+  "headline": "Pharmacist (BPharm)  |  MSc AI for Healthcare  |  Clinical ML, medical imaging and language models",
+  "contact": [
+    "cakitoye@gmail.com  |  Hull, UK (open to relocation)  |  Right to work in the UK",
+    "linkedin.com/in/cloversakitoye  |  github.com/maryclovers  |  maryclovers.github.io"
+  ],
+  "profile": "Pharmacist with an MSc in AI for Healthcare from the University of Hull, now building AI tools in Pharma Technical Quality at Roche. Builds clinical machine learning, medical imaging and language model tools, and tests every model the way a pharmacist checks a prescription: with controls, traceable numbers and a focus on the error that causes harm.",
+  "sections": [
+    {
+      "title": "Experience",
+      "entries": [
+        {
+          "title": "Pharma Technical Quality Intern",
+          "where": "Roche",
+          "dates": "Jul 2026 – Jan 2027",
+          "note": "Opening Up Roche (OUR) summer internship. Welwyn Garden City, UK, working mostly remotely.",
+          "bullets": [
+            "Built a retrieval-augmented generation (RAG) AI agent in Google Workspace that tells contract manufacturing (CMO) teams which quality and regulatory requirements apply by clinical phase and molecule type, citing the source document every time.",
+            "Built a Python extraction pipeline that turns SOPs and guidance documents into a requirements dataset, one document at a time, with every requirement tagged with its source.",
+            "Engineered and versioned prompts so the agent declines batch release and other GxP decisions and points users to the responsible role.",
+            "Presented the proof of concept in Basel and at a cross-team quality workshop, ran 1:1 user tests with colleagues across teams, and other teams asked to use it.",
+            "Took the tool through IT governance and risk assessment and set up its handover to a named owner."
+          ]
+        },
+        {
+          "title": "Intern Pharmacist",
+          "where": "Federal Capital Territory Administration (FCTA), Abuja, Nigeria",
+          "dates": "Jun 2024 – Jun 2025",
+          "bullets": [
+            "Hospital rotations in dispensing, medication reconciliation and adverse drug reaction monitoring, plus stock control at Abuja Central Medical Stores and premises inspections with the pharmaceutical inspectorate."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "entries": [
+        {
+          "title": "Structured radiology report generation from 3D chest CT",
+          "where": "MSc dissertation, 2026",
+          "bullets": [
+            "Built a vision-language pipeline on 1,341 RadGenome-ChestCT volumes: frozen ResNet-34, VGG-16 or Med3D encoders, a Q-Former-style bridge and BioGPT-Large with LoRA, trained on an NVIDIA A100.",
+            "Tested whether the model used the image with blank-input and shuffled-scan controls, three seeds and a paired bootstrap over 409 test studies. Every encoder scored 0.09 to 0.12 BLEU-4, and so did the blank-input model, which placed the bottleneck in the frozen encoder."
+          ]
+        },
+        {
+          "title": "Glioma grade classification from tumour mutations",
+          "where": "AI as a Medical Device (85%), 2026",
+          "bullets": [
+            "Leak-free scikit-learn pipeline on 861 TCGA patients reduced 20 mutation markers to a 10-gene panel. Logistic regression, chosen on missed-cancer risk, caught 64 of 73 glioblastomas in the held-out test set (sensitivity 0.88, AUC 0.90)."
+          ]
+        },
+        {
+          "title": "Breast cancer classification workflow",
+          "where": "AI as a Medical Device (85%), 2026",
+          "bullets": [
+            "Tuned SVM reached 0.94 cross-validated accuracy on the Wisconsin dataset, and a 0.3 decision threshold caught every malignant case in the held-out split at 0.84 specificity."
+          ]
+        },
+        {
+          "title": "Brain MRI image processing case study",
+          "where": "Medical Imaging and AI, 2026",
+          "bullets": [
+            "Measured every processing step on a T1 brain MRI with SNR, CNR, PSNR and SSIM: bilateral denoising cut white-matter noise by 41%, and CLAHE preserved lesion structure where histogram equalisation inverted it (SSIM 0.77 against 0.48)."
+          ]
+        }
+      ],
+      "text": "Also on GitHub: a full-stack event web app (Next.js, TypeScript, Supabase, Vercel), a vehicle damage CNN (macro recall 0.69 on 1,440 test images) and customer churn and segmentation models."
+    },
+    {
+      "title": "Skills",
+      "lines": [
+        {
+          "label": "Machine learning",
+          "text": "Python, scikit-learn, PyTorch, TensorFlow/Keras, Hugging Face Transformers, PEFT/LoRA, MONAI; sensitivity and specificity, ROC/AUC, threshold analysis, control arms, bootstrap intervals"
+        },
+        {
+          "label": "Medical imaging",
+          "text": "DICOM, pydicom, nibabel, OpenCV, scikit-image, Hounsfield units, CT reconstruction, MRI preprocessing"
+        },
+        {
+          "label": "Language models and agents",
+          "text": "retrieval-augmented generation (RAG), AI agents, prompt engineering, document extraction with source traceability, Google Workspace, Git, Slurm on HPC"
+        },
+        {
+          "label": "Healthcare and regulation",
+          "text": "GxP, MHRA software as a medical device pathway, UK GDPR, pharmacovigilance, medication reconciliation"
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "entries": [
+        {
+          "title": "MSc Artificial Intelligence for Healthcare",
+          "where": "University of Hull",
+          "dates": "2025 – 2026 (award Jan 2027)",
+          "bullets": [
+            "AI as a Medical Device (85%); Fundamentals of Data Science (Distinction); Medical Imaging and AI. Dissertation: Structured Radiology Report Summarisation from Chest CT Using RadGenome-ChestCT."
+          ]
+        },
+        {
+          "title": "Bachelor of Pharmacy (BPharm)",
+          "where": "Bingham University, Nigeria",
+          "dates": "2017 – 2023",
+          "bullets": []
+        }
+      ]
+    }
+  ]
+}
