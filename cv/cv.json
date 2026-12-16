@@ -36,11 +36,11 @@
       "title": "Projects",
       "entries": [
         {
-          "title": "Daily AI agent and web app",
+          "title": "Life HQ, a personal dashboard",
           "where": "Personal project, 2026",
           "bullets": [
-            "Designed a daily AI agent that finds new UK roles, scores how well each fits a target profile and stores the results in a database for review.",
-            "Built the hosted web app around it with AI-assisted development, with its own database, and built a second version for a friend."
+            "Designed and built a hosted web app with its own database and a scheduled AI agent that runs every morning and writes its results back for review.",
+            "Built it solo with AI-assisted development, and built a second version for a friend."
           ]
         },
         {
