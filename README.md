@@ -1,6 +1,10 @@
 # maryclovers.github.io
 
-My portfolio site: projects, my work in pharmaceutical quality and how to reach me. One HTML file, served by GitHub Pages.
+My portfolio site. I build LLM agents and RAG tools for pharma and regulated work, and this is where the work lives: the Roche assistant, my daily AI agent, the dissertation write-up and smaller projects. Plain HTML, served by GitHub Pages.
+
+- `index.html` is the home page
+- `dissertation.html` is the full write-up of the chest CT report generation study
+- `og.png` is the link preview image
 
 Live at https://maryclovers.github.io
 
