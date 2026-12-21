@@ -1,11 +1,30 @@
 # maryclovers.github.io
 
-My portfolio site. I build LLM agents and RAG tools for pharma and regulated work, and this is where the work lives: the Roche assistant, Life HQ (my personal dashboard), the dissertation write-up and smaller projects. Plain HTML, served by GitHub Pages.
-
-- `index.html` is the home page
-- `dissertation.html` is the full write-up of the chest CT report generation study
-- `og.png` is the link preview image
+My portfolio site. I build AI agents and test whether they read what they are given, and this is where that work lives.
 
 Live at https://maryclovers.github.io
 
-The CV at `cv.pdf` is the public copy of my main CV. `cv/cv.json` holds its content and `python3 cv/build_cv.py cv/cv.json cv.pdf` rebuilds it (needs python-docx and LibreOffice). The public copy has no phone number and describes my Roche work by the kind of work only.
+## How it is made
+
+Plain HTML, one stylesheet and one JavaScript file. No framework and no build step.
+
+- `index.html` is the home page
+- `dissertation.html` is the full write-up of the chest CT report study
+- `style.css` holds the whole look, including the one rule that matters. Yellow only marks where a project fell short
+- `site.js` draws every figure in code. The numbers sit next to the drawing that uses them, with the name of the repository they came from
+- `fonts/` holds Besley and Atkinson Hyperlegible Next, both under the SIL Open Font License
+- `og.png` is the link preview image
+
+The chest scan on the home page is invented. It is drawn from a few ellipses and curves, and no patient data is involved.
+
+## The CV
+
+`cv.pdf` is the public copy of my main CV. `cv/cv.json` holds its content, and `python3 cv/build_cv.py cv/cv.json cv.pdf` rebuilds it (needs python-docx and LibreOffice). The public copy has no phone number and describes my Roche work by the kind of work only.
+
+## Run it locally
+
+```bash
+python3 -m http.server
+```
+
+Then open http://localhost:8000

@@ -2,99 +2,36 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chest CT report generation case study | Clovers Akitoye</title>
-<meta name="description" content="MSc dissertation case study: a chest CT report generator trained on blank input scored the same as with real scans. Controls, results, limitations and next steps.">
-<meta property="og:title" content="Blank scans scored the same as real ones | Clovers Akitoye">
-<meta property="og:description" content="MSc dissertation case study on chest CT report generation, with blank-input and shuffled-scan controls.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blank scans scored in the same range as real ones | Clovers Akitoye</title>
+<meta name="description" content="MSc dissertation on chest CT report generation. A model trained on blank input scored in the same range as models given real scans. Controls, results, limitations and next steps.">
+<meta name="theme-color" content="#f8faf6">
+<meta property="og:title" content="Blank scans scored in the same range as real ones">
+<meta property="og:description" content="MSc dissertation on chest CT report generation, with blank-input and shuffled-scan controls.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://maryclovers.github.io/dissertation.html">
 <meta property="og:image" content="https://maryclovers.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231446a0'/%3E%3Ctext x='32' y='43' font-size='28' font-weight='600' text-anchor='middle' fill='%23fff' font-family='Georgia,serif'%3ECA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<style>
-/* quality line: reads like a careful scientist's notebook, and a recruiter finds the agent work in five seconds on a phone.
-   fonts: Source Serif 4 for headings because it was drawn for long reading and suits a writing-led page, IBM Plex Sans for body because it was drawn for engineering documentation.
-   colour tokens are named by job. every text pair is AA or better (checked): text 17.7:1, muted 7.6:1 on bg and 6.9:1 on surface, accent 8.7:1. dark: text 15.7:1, muted 8.1:1, accent 8.9:1. */
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1419);--surface:light-dark(#f1f4f8,#18212b);
---text:light-dark(#111827,#e8edf2);--muted:light-dark(#4b5563,#a3adb8);
---line:light-dark(#d7dee6,#2b3542);--accent:light-dark(#1446a0,#8ab4ff);--on-accent:light-dark(#ffffff,#0f1419);
---s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
---r1:8px;--r2:12px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.5 "IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-0.005em}
-p{text-wrap:pretty}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .2s ease}
-a:hover{color:var(--accent)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-::selection{background:var(--accent);color:var(--on-accent)}
-.wrap{max-width:1200px;margin:0 auto;padding-inline:max(var(--s4),5vw)}
-/* the one highlight idea: a reviewer's pen mark under the claims that get checked */
-.mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5c40-3 90-3.5 196-1.2' fill='none' stroke='%231446a0' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:100% .32em;background-position:0 100%;padding-bottom:.08em}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5c40-3 90-3.5 196-1.2' fill='none' stroke='%238ab4ff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}}
-:root[data-theme=dark] .mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 5.5c40-3 90-3.5 196-1.2' fill='none' stroke='%238ab4ff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E")}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* case study page: same tokens and type as the home page, one reading column */
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s5);min-height:64px}
-.name{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:1.2rem;text-decoration:none}
-nav{display:flex;flex-wrap:wrap;gap:0 var(--s5);font-size:.95rem}
-nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
-nav a:hover{color:var(--accent)}
-.cs{max-width:760px;margin:0 auto;padding:var(--s6) max(var(--s4),5vw) var(--s9)}
-.back{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-size:.95rem}
-.back:hover{color:var(--accent)}
-.hero-tag{color:var(--muted);font-size:.95rem}
-.cs h1{font-size:clamp(2.1rem,4.6vw,3.1rem);line-height:1.08;margin:var(--s3) 0 var(--s5)}
-.lede{font-size:1.15rem;line-height:1.55}
-.cs h2{font-size:1.6rem;margin:var(--s8) 0 var(--s4)}
-.cs p,.cs li{max-width:68ch}
-.cs p{margin:0 0 var(--s4)}
-.cs ul,.cs ol{padding-left:1.25rem;margin:0 0 var(--s4)}
-.cs li{margin-bottom:var(--s2)}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--surface);padding:1px 5px;border-radius:4px}
-.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);margin:var(--s6) 0}
-.proof div{background:var(--surface);border-radius:var(--r2);padding:var(--s4) var(--s5)}
-.proof dt{font-size:.85rem;color:var(--muted);margin-bottom:var(--s1)}
-.proof dd{margin:0;font-weight:500;line-height:1.35}
-@media(max-width:700px){.proof{grid-template-columns:minmax(0,1fr)}}
-figure{margin:var(--s6) 0}
-figure img{display:block;width:100%;height:auto;border-radius:var(--r1);border:1px solid var(--line);background:#fff}
-figcaption{font-size:.875rem;color:var(--muted);margin-top:var(--s2)}
-.tbl{overflow-x:auto;margin:var(--s5) 0}
-table{border-collapse:collapse;width:100%;font-size:.95rem;font-variant-numeric:tabular-nums}
-caption{text-align:left;color:var(--muted);font-size:.875rem;margin-bottom:var(--s2)}
-th,td{text-align:left;padding:var(--s2) var(--s3);border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600}
-.hero-cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--s5);border-radius:var(--r1);border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:.95rem;transition:border-color .2s ease,color .2s ease,background-color .2s ease}
-.btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
-footer{padding-block:var(--s6);font-size:.875rem;color:var(--muted);background:var(--surface)}
-footer p{margin:0}
-</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header><div class="wrap">
-<a class="name" href="index.html">Clovers Akitoye</a>
-<nav aria-label="Sections"><a href="index.html#work">Work</a><a href="index.html#notes">Notes</a><a href="index.html#background">Background</a><a href="cv.pdf">CV</a><a href="index.html#contact">Contact</a></nav>
-</div></header>
-<main class="cs">
-<a class="back" href="index.html#work">&larr; All work</a>
-<p class="hero-tag">MSc dissertation · University of Hull · 2026</p>
-<h1>Blank scans scored the same as real ones.</h1>
-<p class="lede">I built a model that writes structured chest CT reports, then tested whether it was reading the scan. A version trained on blank input scored in the same BLEU-4 band (0.09 to 0.12) as the versions given real scans, across 3 seeds. The reports were fluent and well structured, and they did not describe the scan in front of the model.</p>
-<dl class="proof"><div><dt>BLEU-4</dt><dd>0.09 to 0.12 with real scans and with blank input</dd></div><div><dt>Wrong scan</dt><dd>89.3% of the score kept with another patient&#x27;s scan</dd></div><div><dt>Finding F1</dt><dd>0.27 at best, against 0.36 for a fixed list of common findings</dd></div></dl>
-<figure><img src="img/dissertation-real-vs-blank.webp" width="724" height="371" alt="Bar chart of mean test BLEU-4 for ResNet-34, VGG-16 and Med3D, real scan beside blank input. The blank-input bars sit in the same range as the real-scan bars." loading="lazy"><figcaption>Mean test BLEU-4 per encoder, real scan beside blank input. Error bars are one standard deviation across 3 seeds.</figcaption></figure>
+<body class="paper">
+<header class="wrap top">
+  <a href="./">Clovers Akitoye</a>
+  <nav aria-label="Main">
+    <a href="./#work">Work</a>
+    <a href="./#background">Background</a>
+    <a href="cv.pdf">CV</a>
+    <a href="./#contact">Contact</a>
+  </nav>
+</header>
+<main class="art">
+<h1>Blank scans scored in the same range as real ones</h1>
+<p class="lede">I built a model that writes structured chest CT reports, then tested whether it was reading the scan. A version trained on blank input scored between 0.09 and 0.12 on BLEU-4, and so did every version given real scans. The reports were fluent and well structured, and they did not describe the scan in front of the model.</p>
 <p>For a hospital, this means a high word-overlap score says nothing on its own about whether a tool reads the image. A blank-input control costs 1 extra training run, so any evaluation of an AI reporting tool can afford one.</p>
+<figure><div class="dots" id="bleu"></div><figcaption>Mean test BLEU-4 with one standard deviation either side, 3 seeds, 409 test studies. Yellow is blank input.</figcaption></figure>
+<p>Two more checks agreed. Given another patient's scan, the model kept 89.3% of its score. On clinical findings, the best real-scan model reached an F1 of 0.27, below the 0.36 from a fixed list of common findings.</p>
 
 <h2>The question</h2>
 <p>Does a frozen image encoder carry enough lung information to generate structured chest CT reports at the scale 1 graphics processing unit (GPU) can train, and how much of the score comes from the scan itself?</p>
@@ -109,9 +46,17 @@ footer p{margin:0}
 <p>Each study became 1 target report with 9 section headings in a fixed order, such as <code>[LEFT UPPER LOBE]</code>.</p>
 
 <h2>What I built</h2>
-<figure><img src="img/ct-pipeline.webp" width="1448" height="602" alt="Pipeline diagram: preprocessing, frozen encoder, feature cache, Q-Former bridge, BioGPT-Large with LoRA, then structured report and evaluation. Control arms swap the cached features for zeros, another patient&#x27;s features, or a different pooling." loading="lazy"><figcaption>The pipeline. Control arms swap the cached features, so every model sees the same downstream setup.</figcaption></figure>
+<figure class="wide">
+<ol class="pipe">
+<li><strong>Clean the scan</strong>Resample, window to lung density, mask everything else.</li>
+<li><strong>Encode it</strong>One of three frozen image encoders turns the scan into features.</li>
+<li class="swap"><strong>Store the features</strong>Every model reads from this store.<span class="swapin">The controls swap in blank features or another patient's features here.</span></li>
+<li><strong>Bridge</strong>32 learned queries turn image features into something a language model can read.</li>
+<li><strong>Write the report</strong>BioGPT-Large with LoRA adapters writes 9 lung sections.</li>
+</ol>
+<figcaption style="margin-top:22px">The pipeline. Only the stored features change between a real run and a control, so everything after them stays the same.</figcaption></figure>
 <ol>
-<li><strong>Preprocessing.</strong> Resampled each volume to 1.5 x 1.5 x 2.0 mm, windowed it to the lung range (-1000 to 400 HU) and masked everything outside the lungs. The dataset&#x27;s masks carried position information that disagreed with the scans and silently produced all-zero volumes, so I fixed that by placing each mask directly on the image grid.</li>
+<li><strong>Preprocessing.</strong> Resampled each volume to 1.5 x 1.5 x 2.0 mm, windowed it to the lung range (-1000 to 400 HU) and masked everything outside the lungs. The dataset's masks carried position information that disagreed with the scans and silently produced all-zero volumes, so I fixed that by placing each mask directly on the image grid.</li>
 <li><strong>Frozen encoder.</strong> 3 encoders, swapped in turn: ResNet-34 and VGG-16 (2D, ImageNet weights, averaged over lung slices) and Med3D (a 3D ResNet-34 pretrained on medical scans). Each ran over the data once and its features were cached, so every model trained on identical inputs.</li>
 <li><strong>Q-Former bridge.</strong> A cross-attention bridge in the style of BLIP-2: 32 learned queries, 4 layers, about 17.9 million parameters.</li>
 <li><strong>Language model.</strong> BioGPT-Large (1.5 billion parameters), frozen, with low-rank adaptation (LoRA) adapters at rank 8 on the attention query and value projections.</li>
@@ -121,7 +66,7 @@ footer p{margin:0}
 <h2>Controls</h2>
 <ul>
 <li><strong>Blank input.</strong> Every volume replaced with zeros and the model trained that way from the start. This measures what the language model scores from report language alone.</li>
-<li><strong>Shuffled scan.</strong> Each study given another patient&#x27;s features. I fixed the reading rule before seeing the result: keeping more than 85% of the matched score means report language carries it.</li>
+<li><strong>Shuffled scan.</strong> Each study given another patient's features. I fixed the reading rule before seeing the result: keeping more than 85% of the matched score means report language carries it.</li>
 <li><strong>3 seeds.</strong> Every real-scan and blank-input model trained 3 times, to measure run-to-run movement.</li>
 <li><strong>Paired bootstrap.</strong> 500 resamples of the 409 test studies. I claim a difference only when the 95% interval excludes zero and the sign holds at all 3 seeds.</li>
 <li><strong>Pooling check.</strong> 2 pooling methods that keep small, focal activations, judged against a margin fixed before either ran.</li>
@@ -135,16 +80,14 @@ footer p{margin:0}
 <tr><td>Med3D (3D)</td><td>0.0936 (0.0109)</td><td>0.1047 (0.0319)</td><td>Below its own blank model on the seed mean</td></tr>
 </tbody></table></div>
 <p>The shuffled-scan model kept 89.3% of the matched BLEU-4 (0.1131 against 0.1267), above the 85% line I set in advance. VGG-16 was the only encoder to beat its blank model by more than 2 seed standard deviations, and that margin did not carry into clinical content.</p>
-<div class="tbl"><table><caption>Finding F1 over 14 finding categories, test set.</caption><thead><tr><th>Model</th><th>Finding F1</th></tr></thead><tbody>
-<tr><td>Med3D, blank input</td><td>0.3671</td></tr>
-<tr><td>Fixed list of the 5 most common training findings</td><td>0.3640</td></tr>
-<tr><td>VGG-16, real scan</td><td>0.2719</td></tr>
-<tr><td>ResNet-34, real scan</td><td>0.2114</td></tr>
-<tr><td>Med3D, real scan</td><td>0.1458</td></tr>
-<tr><td>Predict nothing</td><td>0.1002</td></tr>
-</tbody></table></div>
+<figure><div class="dots" id="f1"></div><figcaption>Finding F1 over 14 finding categories, test set. The two yellow scores never saw a scan, and they beat every model that did.</figcaption></figure>
 <p>Every model trained (development cross-entropy 0.704 to 0.730), yet 8 of the 14 finding categories, including pleural effusion, emphysema and pneumothorax, were never produced by any real-scan model. Only 1.5% to 3.4% of generated reports were unique, against 99.5% of the reference reports.</p>
-<figure><img src="img/ct-output-diversity.webp" width="833" height="357" alt="Two bar charts. Left: the share of unique generated reports per encoder is close to zero, far below the reference corpus at 1.0. Right: self-BLEU-4 per encoder is high, far above the reference corpus." loading="lazy"><figcaption>Output diversity per encoder against the reference reports. The models wrote close to the same report for most patients.</figcaption></figure>
+<figure class="wide">
+<div class="stacks">
+<div><svg id="written" role="img" aria-label="100 small reports, almost all different from each other"></svg><p class="count">Reference reports, 99.5% unique</p></div>
+<div><svg id="generated" role="img" aria-label="100 small reports, 97 of them identical"></svg><p class="count">Reports from my most varied model, 3.4% unique</p></div>
+</div>
+<figcaption>A drawing of 100 reports from each side. Yellow marks a repeated report.</figcaption></figure>
 
 <h2>What it shows</h2>
 <p>With these frozen encoders at this scale, the overlap scores came from the language model reproducing a formulaic reporting style, and the scan added little or nothing. Changing the pooling step did not recover the signal, so the evidence places the loss at the frozen encoder, before the bridge and the language model.</p>
@@ -164,15 +107,17 @@ footer p{margin:0}
 <h2>Next step</h2>
 <p>An encoder trained or fine-tuned on lung pathology comes first, then the full pool of 15,127 studies, then pooling over anatomical region masks. Once the image carries signal, the same design can test the bridge and the adapters, and evaluation should move to a measure a radiologist would accept. The order follows the evidence: the controls placed the loss at the encoder, and nothing further down the pipeline can recover information the features never carried.</p>
 
-<h2>Data and credit</h2>
+<h2 id="credit">Data and credit</h2>
 <ul>
-<li>RadGenome-ChestCT, Zhang et al. (2025), <a href="https://doi.org/10.1038/s41597-025-05922-9" target="_blank" rel="noopener">Scientific Data</a>. Built on CT-RATE, Hamamci et al. (2026), <a href="https://doi.org/10.1038/s41551-025-01599-y" target="_blank" rel="noopener">Nature Biomedical Engineering</a>.</li>
-<li>BioGPT, <a href="https://doi.org/10.1093/bib/bbac409" target="_blank" rel="noopener">Luo et al. (2022)</a>. LoRA, <a href="https://openreview.net/forum?id=nZeVKeeFYf9" target="_blank" rel="noopener">Hu et al. (2022)</a>. BLIP-2, <a href="https://proceedings.mlr.press/v202/li23q.html" target="_blank" rel="noopener">Li et al. (2023)</a>. Med3D, <a href="https://doi.org/10.48550/arXiv.1904.00625" target="_blank" rel="noopener">Chen, Ma and Zheng (2019)</a>. MONAI, <a href="https://doi.org/10.48550/arXiv.2211.02701" target="_blank" rel="noopener">Cardoso et al. (2022)</a>.</li>
+<li>RadGenome-ChestCT, Zhang et al. (2025), <a href="https://doi.org/10.1038/s41597-025-05922-9">Scientific Data</a>. Built on CT-RATE, Hamamci et al. (2026), <a href="https://doi.org/10.1038/s41551-025-01599-y">Nature Biomedical Engineering</a>.</li>
+<li>BioGPT, <a href="https://doi.org/10.1093/bib/bbac409">Luo et al. (2022)</a>. LoRA, <a href="https://openreview.net/forum?id=nZeVKeeFYf9">Hu et al. (2022)</a>. BLIP-2, <a href="https://proceedings.mlr.press/v202/li23q.html">Li et al. (2023)</a>. Med3D, <a href="https://doi.org/10.48550/arXiv.1904.00625">Chen, Ma and Zheng (2019)</a>. MONAI, <a href="https://doi.org/10.48550/arXiv.2211.02701">Cardoso et al. (2022)</a>.</li>
 <li>Lung region names from Muralidharan (2025), MSc dissertation, University of Hull.</li>
 <li>Compute: University of Hull Viper cluster. Supervised by Eva Sousa.</li>
 </ul>
-<div class="hero-cta" style="margin-top:2.4rem"><a class="btn btn-primary" href="https://github.com/maryclovers/chest-ct-report-generation" target="_blank" rel="noopener">Code on GitHub</a><a class="btn btn-ghost" href="index.html#work">All projects</a><a class="btn btn-ghost" href="cv.pdf" target="_blank" rel="noopener">Download CV</a></div>
+<p style="margin-top:2.4em"><a href="https://github.com/maryclovers/chest-ct-report-generation">Code for this study</a></p>
+<p><a href="./#work">Back to the other work</a></p>
+<p class="end">MSc dissertation, University of Hull, 2026. Clovers Akitoye, Hull.</p>
 </main>
-<footer><div class="wrap"><p>Clovers Akitoye, Hull, UK. Updated December 2026.</p></div></footer>
+<script src="site.js"></script>
 </body>
 </html>
