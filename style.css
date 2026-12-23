@@ -187,3 +187,33 @@ thead th{border-bottom:2px solid var(--ink)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.scanbar,.top nav{display:none}}
+
+/* cv page. the cv keeps its own plain look, black on white, whatever the site does */
+.cvbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding-block:clamp(12px,2vw,24px) 26px}
+.cvbar p{margin:0}
+a.press{display:inline-flex;align-items:center;justify-content:center;min-width:0;text-decoration:none}
+a.press:hover{color:var(--paper)}
+.sheet{background:#fff;color:#000;font:400 1rem/1.42 Calibri,Carlito,"Helvetica Neue",Arial,sans-serif;max-width:900px;margin:0 auto clamp(48px,7vw,96px);padding:clamp(22px,5vw,60px)}
+.sheet h1,.sheet h2,.sheet h3{font-family:inherit;letter-spacing:0;line-height:1.25;text-wrap:wrap}
+.sheet h1{font-size:1.65rem;font-weight:700;text-transform:uppercase}
+.sheet h2{font-size:1.05rem;font-weight:700;text-transform:uppercase;border-bottom:1px solid #000;margin:1.35em 0 .55em;padding-bottom:2px}
+.sheet h3{font-size:1rem;font-weight:700;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 20px;margin-top:.8em}
+.sheet h3 span{font-weight:400}
+.sheet p,.sheet li{max-width:none;margin:0 0 .3em}
+.sheet ul{margin:.2em 0 0;padding-left:1.15em}
+.sheet a:hover{color:#000}
+
+/* life hq page. it borrows the dashboard's own colours, and gold there means done */
+.hq{background:#0a0d16;color:#eef1f8;padding-block:clamp(28px,5vw,72px) clamp(56px,7vw,104px)}
+.hq ::selection{background:#eef1f8;color:#0a0d16}
+.hq .open{padding-block:0 clamp(40px,6vw,88px)}
+.hq .open img{display:block;width:100%;max-width:560px;height:auto;margin-inline:auto}
+.hq figcaption{color:#b4bccd}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(24px,3.5vw,56px)}
+.pics img{display:block;width:100%;height:auto}
+.pics h3{margin:14px 0 6px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,48px)}
+.why h3{margin-bottom:.5em}
+@media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.pics{grid-template-columns:minmax(0,1fr)}}
+@media print{.cv .top,.cvbar{display:none}.cv{background:#fff}.sheet{padding:0;margin:0;font-size:10pt}}

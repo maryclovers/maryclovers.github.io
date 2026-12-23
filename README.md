@@ -10,6 +10,8 @@ Plain HTML, one stylesheet and one JavaScript file. No framework and no build st
 
 - `index.html` is the home page
 - `dissertation.html` is the full write-up of the chest CT report study
+- `life-hq/` shows the dashboard I designed and built. Every picture on it comes from a demo copy with made-up data
+- `cv/` is my CV as a web page, so it reads properly on a phone
 - `style.css` holds the whole look, including the one rule that matters. Yellow only marks where a project fell short
 - `site.js` draws every figure in code. The numbers sit next to the drawing that uses them, with the name of the repository they came from
 - `fonts/` holds Besley and Atkinson Hyperlegible Next, both under the SIL Open Font License
@@ -19,7 +21,11 @@ The chest scan on the home page is invented. It is drawn from a few ellipses and
 
 ## The CV
 
-`cv.pdf` is the public copy of my main CV. `cv/cv.json` holds its content, and `python3 cv/build_cv.py cv/cv.json cv.pdf` rebuilds it (needs python-docx and LibreOffice). The public copy has no phone number and describes my Roche work by the kind of work only.
+`cv.pdf` is the public copy of my main CV. `cv/cv.json` holds its content, and `python3 cv/build_cv.py cv/cv.json cv.pdf` rebuilds it (needs python-docx and LibreOffice).
+
+Then run `python3 cv/build_page.py`. It makes the web page from the same `cv.json`, so the two always say the same thing. If I ever swap the PDF and forget, the page notices and sends people to the PDF.
+
+The public copy has no phone number and describes my Roche work by the kind of work only.
 
 ## Run it locally
 

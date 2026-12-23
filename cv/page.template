@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV | Clovers Akitoye, AI engineer</title>
+<meta name="description" content="CV of Clovers Akitoye. LLM agents, RAG and evaluation for regulated work. MSc AI for Healthcare, pharmacist by training.">
+<meta name="theme-color" content="#e3ebe4">
+<link rel="canonical" href="https://maryclovers.github.io/cv/">
+<meta property="og:title" content="CV, Clovers Akitoye">
+<meta property="og:description" content="LLM agents, RAG and evaluation for regulated work.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://maryclovers.github.io/cv/">
+<meta property="og:image" content="https://maryclovers.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="cv">
+<a class="skip" href="#sheet">Skip to the CV</a>
+<header class="wrap top">
+  <a href="../">Clovers Akitoye</a>
+  <nav aria-label="Main">
+    <a href="../#work">Work</a>
+    <a href="../#background">Background</a>
+    <a href="./" aria-current="page">CV</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+</header>
+<main class="wrap">
+  <div class="cvbar">
+    <p id="fresh">This link always has my latest CV. Updated {{updated}}.</p>
+    <a class="press" id="pdf" href="../cv.pdf" data-size="{{size}}">Get the PDF</a>
+  </div>
+  <article class="sheet" id="sheet">
+{{body}}
+  </article>
+</main>
+<script>
+// if the PDF has been swapped and this page has not caught up, say so and hide the old text
+{
+  const pdf = document.getElementById('pdf');
+  fetch(pdf.href).then(r => r.ok ? r.arrayBuffer() : null).then(file => {
+    if (!file || file.byteLength === Number(pdf.dataset.size)) return;
+    document.getElementById('sheet').hidden = true;
+    document.getElementById('fresh').textContent = 'My latest CV is in the PDF.';
+  }).catch(() => {});
+}
+</script>
+</body>
+</html>
