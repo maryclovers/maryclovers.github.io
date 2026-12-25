@@ -16,10 +16,10 @@
           "dates": "Jul 2026 – Jan 2027",
           "note": "Opening Up Roche (OUR) summer internship. Welwyn Garden City, UK, working mostly remotely.",
           "bullets": [
-            "Built a retrieval-augmented generation (RAG) AI agent that tells contract manufacturing (CMO) teams which requirements apply by clinical phase and molecule type, source cited every time.",
-            "Built a Python extraction pipeline that pulled requirements from SOPs and guidance documents, one document at a time, each tagged with its source.",
+            "Built a retrieval-augmented generation (RAG) AI agent that tells contract manufacturing (CMO) teams which quality and regulatory requirements apply by clinical phase and molecule type, citing the source document every time.",
+            "Built a Python extraction pipeline that turns SOPs and guidance documents into a requirements dataset, one document at a time, with every requirement tagged with its source.",
             "Engineered and versioned prompts so the agent declines batch release and other GxP decisions and points users to the responsible role.",
-            "Took the tool through Roche's IT governance as solution lead, including a system risk assessment, an EU AI Act assessment and service registration."
+            "Took the tool through IT governance and risk assessment as solution lead, ran 1:1 user tests with colleagues across teams, and set up its handover to a named owner."
           ]
         },
         {
@@ -27,7 +27,7 @@
           "where": "Federal Capital Territory Administration (FCTA), Abuja, Nigeria",
           "dates": "Jun 2024 – Jun 2025",
           "bullets": [
-            "Hospital pharmacy, a national medical store and the pharmaceutical inspectorate: medication reconciliation, adverse drug reaction monitoring and audit-ready inspection documentation."
+            "Hospital pharmacy, a national medical store and the pharmaceutical inspectorate, covering medication reconciliation, adverse drug reaction monitoring and audit-ready inspection documentation."
           ]
         }
       ]
@@ -36,48 +36,49 @@
       "title": "Projects",
       "entries": [
         {
-          "title": "Daily AI agent and web app",
+          "title": "Life HQ, a personal dashboard",
           "where": "Personal project, 2026",
           "bullets": [
-            "Designed a daily AI agent that finds new UK roles, scores how well each fits a target profile and stores the results in a database for review.",
-            "Built the hosted web app around it with AI-assisted development, with its own database, and built a second version for a friend."
+            "Designed and built a hosted web app with its own database and a scheduled AI agent that runs every morning and writes its results back for review.",
+            "Built it solo with AI-assisted development, and built a second version for a friend."
           ]
         },
         {
           "title": "LLM evaluation of radiology report generation from 3D chest CT",
-          "where": "MSc dissertation, 2026  |  github.com/maryclovers/chest-ct-report-generation",
+          "where": "MSc dissertation, 2026",
           "bullets": [
-            "Tested whether the model used the image, with blank-input and shuffled-scan controls, three seeds and a paired bootstrap over 409 test studies. Every encoder scored 0.09 to 0.12 BLEU-4, and so did the blank-input model, which showed the language model's learned wording drove the score."
+            "Fine-tuned BioGPT-Large with LoRA on top of frozen ResNet-34, VGG-16 or Med3D encoders and a Q-Former-style bridge, on 1,341 RadGenome-ChestCT volumes, trained on an NVIDIA A100.",
+            "Tested whether the model used the image with blank-input and shuffled-scan controls, three seeds and a paired bootstrap over 409 test studies. Every encoder scored 0.09 to 0.12 BLEU-4, and so did the blank-input model, which showed the language model's learned wording drove the score."
           ]
         },
         {
-          "title": "Personalised event web app",
-          "where": "Next.js, TypeScript, Supabase, Vercel, 2026",
+          "title": "Glioma grade classification from tumour mutations",
+          "where": "AI as a Medical Device (85%), 2026",
           "bullets": [
-            "Built and deployed a full-stack web app on Vercel with a Supabase database: per-guest pages, RSVP and link preview cards."
+            "Leak-free scikit-learn pipeline on 861 TCGA patients reduced 20 mutation markers to a 10-gene panel. Logistic regression, chosen on missed-cancer risk, caught 64 of 73 glioblastomas in the held-out test set (sensitivity 0.88, AUC 0.90)."
           ]
         }
       ],
-      "text": "Also on GitHub: glioma grade classification (64 of 73 glioblastomas caught, AUC 0.90), breast cancer classification, brain MRI processing and a vehicle damage CNN (github.com/maryclovers)."
+      "text": "Also on GitHub: a full-stack event web app (Next.js, TypeScript, Supabase, Vercel), breast cancer classification, brain MRI image processing, a vehicle damage CNN and customer churn and segmentation models."
     },
     {
       "title": "Skills",
       "lines": [
         {
           "label": "LLMs and agents",
-          "text": "retrieval-augmented generation (RAG), AI agents, prompt engineering and versioning, document extraction with source traceability, LoRA fine-tuning, Hugging Face Transformers, BioGPT, AI-assisted development"
+          "text": "retrieval-augmented generation (RAG), AI agents, prompt engineering and versioning, document extraction with source traceability, LoRA fine-tuning, Hugging Face Transformers, AI-assisted development"
         },
         {
           "label": "Evaluation and testing",
-          "text": "control arms, user testing and re-testing, BLEU, ROUGE, BERTScore, bootstrap intervals, sensitivity and specificity, ROC/AUC"
+          "text": "control arms, user testing, BLEU, ROUGE, BERTScore, bootstrap intervals, sensitivity and specificity, ROC/AUC"
         },
         {
           "label": "Engineering",
-          "text": "Python, PyTorch, scikit-learn, TensorFlow/Keras, Git and GitHub, Jupyter, Google Colab, Slurm on HPC (NVIDIA A100), Next.js, TypeScript, Supabase, Vercel, Google Workspace"
+          "text": "Python, PyTorch, scikit-learn, TensorFlow/Keras, Git and GitHub, Jupyter, Google Colab, Slurm on HPC (NVIDIA A100), Next.js, TypeScript, Supabase, Vercel"
         },
         {
           "label": "AI governance and regulated work",
-          "text": "GxP, EU AI Act risk assessment, system risk assessment, MHRA software as a medical device, UK GDPR, pharmacovigilance"
+          "text": "GxP, AI risk assessment, MHRA software as a medical device, UK GDPR, pharmacovigilance"
         }
       ]
     },
@@ -87,9 +88,10 @@
         {
           "title": "MSc Artificial Intelligence for Healthcare",
           "where": "University of Hull",
-          "dates": "2025 – 2026 (award expected Jan 2027)",
-          "note": "Modules: AI as a Medical Device (85%); Fundamentals of Data Science (Distinction); Medical Imaging and AI; Research and Application in AI and Data Science; Understanding AI; Introduction to Programming",
-          "bullets": []
+          "dates": "2025 – 2026 (award Jan 2027)",
+          "bullets": [
+            "AI as a Medical Device (85%); Fundamentals of Data Science (Distinction); Medical Imaging and AI. Dissertation: Structured Radiology Report Summarisation from Chest CT Using RadGenome-ChestCT."
+          ]
         },
         {
           "title": "Bachelor of Pharmacy (BPharm)",

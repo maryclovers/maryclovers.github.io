@@ -30,7 +30,7 @@
 <main class="wrap">
   <div class="cvbar">
     <p id="fresh">This link always has my latest CV. Updated December 2026.</p>
-    <a class="press" id="pdf" href="../cv.pdf" data-size="44447">Get the PDF</a>
+    <a class="press" id="pdf" href="../cv.pdf" data-size="43612">Get the PDF</a>
   </div>
   <article class="sheet" id="sheet">
 <h1>Clovers Akitoye</h1>
@@ -42,25 +42,25 @@
 <h2>Experience</h2>
 <h3><span><b>Pharma Technical Quality Intern</b> | Roche</span><span>Jul 2026 – Jan 2027</span></h3>
 <p><i>Opening Up Roche (OUR) summer internship. Welwyn Garden City, UK, working mostly remotely.</i></p>
-<ul><li>Built a retrieval-augmented generation (RAG) AI agent that tells contract manufacturing (CMO) teams which requirements apply by clinical phase and molecule type, source cited every time.</li><li>Built a Python extraction pipeline that pulled requirements from SOPs and guidance documents, one document at a time, each tagged with its source.</li><li>Engineered and versioned prompts so the agent declines batch release and other GxP decisions and points users to the responsible role.</li><li>Took the tool through Roche&#x27;s IT governance as solution lead, including a system risk assessment, an EU AI Act assessment and service registration.</li></ul>
+<ul><li>Built a retrieval-augmented generation (RAG) AI agent that tells contract manufacturing (CMO) teams which quality and regulatory requirements apply by clinical phase and molecule type, citing the source document every time.</li><li>Built a Python extraction pipeline that turns SOPs and guidance documents into a requirements dataset, one document at a time, with every requirement tagged with its source.</li><li>Engineered and versioned prompts so the agent declines batch release and other GxP decisions and points users to the responsible role.</li><li>Took the tool through IT governance and risk assessment as solution lead, ran 1:1 user tests with colleagues across teams, and set up its handover to a named owner.</li></ul>
 <h3><span><b>Intern Pharmacist</b> | Federal Capital Territory Administration (FCTA), Abuja, Nigeria</span><span>Jun 2024 – Jun 2025</span></h3>
-<ul><li>Hospital pharmacy, a national medical store and the pharmaceutical inspectorate: medication reconciliation, adverse drug reaction monitoring and audit-ready inspection documentation.</li></ul>
+<ul><li>Hospital pharmacy, a national medical store and the pharmaceutical inspectorate, covering medication reconciliation, adverse drug reaction monitoring and audit-ready inspection documentation.</li></ul>
 <h2>Projects</h2>
-<h3><span><b>Daily AI agent and web app</b> | Personal project, 2026</span></h3>
-<ul><li>Designed a daily AI agent that finds new UK roles, scores how well each fits a target profile and stores the results in a database for review.</li><li>Built the hosted web app around it with AI-assisted development, with its own database, and built a second version for a friend.</li></ul>
-<h3><span><b>LLM evaluation of radiology report generation from 3D chest CT</b> | MSc dissertation, 2026  |  <a href="https://github.com/maryclovers">github.com/maryclovers</a>/chest-ct-report-generation</span></h3>
-<ul><li>Tested whether the model used the image, with blank-input and shuffled-scan controls, three seeds and a paired bootstrap over 409 test studies. Every encoder scored 0.09 to 0.12 BLEU-4, and so did the blank-input model, which showed the language model&#x27;s learned wording drove the score.</li></ul>
-<h3><span><b>Personalised event web app</b> | Next.js, TypeScript, Supabase, Vercel, 2026</span></h3>
-<ul><li>Built and deployed a full-stack web app on Vercel with a Supabase database: per-guest pages, RSVP and link preview cards.</li></ul>
-<p style="margin-top:.6em">Also on GitHub: glioma grade classification (64 of 73 glioblastomas caught, AUC 0.90), breast cancer classification, brain MRI processing and a vehicle damage CNN (<a href="https://github.com/maryclovers">github.com/maryclovers</a>).</p>
+<h3><span><b>Life HQ, a personal dashboard</b> | Personal project, 2026</span></h3>
+<ul><li>Designed and built a hosted web app with its own database and a scheduled AI agent that runs every morning and writes its results back for review.</li><li>Built it solo with AI-assisted development, and built a second version for a friend.</li></ul>
+<h3><span><b>LLM evaluation of radiology report generation from 3D chest CT</b> | MSc dissertation, 2026</span></h3>
+<ul><li>Fine-tuned BioGPT-Large with LoRA on top of frozen ResNet-34, VGG-16 or Med3D encoders and a Q-Former-style bridge, on 1,341 RadGenome-ChestCT volumes, trained on an NVIDIA A100.</li><li>Tested whether the model used the image with blank-input and shuffled-scan controls, three seeds and a paired bootstrap over 409 test studies. Every encoder scored 0.09 to 0.12 BLEU-4, and so did the blank-input model, which showed the language model&#x27;s learned wording drove the score.</li></ul>
+<h3><span><b>Glioma grade classification from tumour mutations</b> | AI as a Medical Device (85%), 2026</span></h3>
+<ul><li>Leak-free scikit-learn pipeline on 861 TCGA patients reduced 20 mutation markers to a 10-gene panel. Logistic regression, chosen on missed-cancer risk, caught 64 of 73 glioblastomas in the held-out test set (sensitivity 0.88, AUC 0.90).</li></ul>
+<p style="margin-top:.6em">Also on GitHub: a full-stack event web app (Next.js, TypeScript, Supabase, Vercel), breast cancer classification, brain MRI image processing, a vehicle damage CNN and customer churn and segmentation models.</p>
 <h2>Skills</h2>
-<p><b>LLMs and agents:</b> retrieval-augmented generation (RAG), AI agents, prompt engineering and versioning, document extraction with source traceability, LoRA fine-tuning, Hugging Face Transformers, BioGPT, AI-assisted development</p>
-<p><b>Evaluation and testing:</b> control arms, user testing and re-testing, BLEU, ROUGE, BERTScore, bootstrap intervals, sensitivity and specificity, ROC/AUC</p>
-<p><b>Engineering:</b> Python, PyTorch, scikit-learn, TensorFlow/Keras, Git and GitHub, Jupyter, Google Colab, Slurm on HPC (NVIDIA A100), Next.js, TypeScript, Supabase, Vercel, Google Workspace</p>
-<p><b>AI governance and regulated work:</b> GxP, EU AI Act risk assessment, system risk assessment, MHRA software as a medical device, UK GDPR, pharmacovigilance</p>
+<p><b>LLMs and agents:</b> retrieval-augmented generation (RAG), AI agents, prompt engineering and versioning, document extraction with source traceability, LoRA fine-tuning, Hugging Face Transformers, AI-assisted development</p>
+<p><b>Evaluation and testing:</b> control arms, user testing, BLEU, ROUGE, BERTScore, bootstrap intervals, sensitivity and specificity, ROC/AUC</p>
+<p><b>Engineering:</b> Python, PyTorch, scikit-learn, TensorFlow/Keras, Git and GitHub, Jupyter, Google Colab, Slurm on HPC (NVIDIA A100), Next.js, TypeScript, Supabase, Vercel</p>
+<p><b>AI governance and regulated work:</b> GxP, AI risk assessment, MHRA software as a medical device, UK GDPR, pharmacovigilance</p>
 <h2>Education</h2>
-<h3><span><b>MSc Artificial Intelligence for Healthcare</b> | University of Hull</span><span>2025 – 2026 (award expected Jan 2027)</span></h3>
-<p><i>Modules: AI as a Medical Device (85%); Fundamentals of Data Science (Distinction); Medical Imaging and AI; Research and Application in AI and Data Science; Understanding AI; Introduction to Programming</i></p>
+<h3><span><b>MSc Artificial Intelligence for Healthcare</b> | University of Hull</span><span>2025 – 2026 (award Jan 2027)</span></h3>
+<ul><li>AI as a Medical Device (85%); Fundamentals of Data Science (Distinction); Medical Imaging and AI. Dissertation: Structured Radiology Report Summarisation from Chest CT Using RadGenome-ChestCT.</li></ul>
 <h3><span><b>Bachelor of Pharmacy (BPharm)</b> | Bingham University, Nigeria</span><span>2017 – 2023</span></h3>
   </article>
 </main>
