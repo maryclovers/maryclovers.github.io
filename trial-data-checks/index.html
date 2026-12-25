@@ -33,10 +33,9 @@
 <section class="wrap open">
   <div>
     <h1>On paper, this patient lost 5 stone in a week</h1>
-    <p class="lead">Someone probably typed 98 lb for a patient who weighs about 172. It sits in a public clinical trial, and a data entry form would accept it, because 98 lb is a normal weight.</p>
+    <p class="lead">Someone probably typed 98 lb for a patient who weighs about 172. It sits in a public clinical trial, and a standard check would accept it, because 98 lb is a normal weight.</p>
     <p>I built checks that compare each reading with the same patient's other readings, then write the question to send back to the hospital.</p>
     <ul class="links">
-      <li><a href="https://github.com/maryclovers/trial-data-checks">See the code</a></li>
       <li><a href="#results">Go to the results</a></li>
     </ul>
   </div>
@@ -46,7 +45,7 @@
       <input type="range" id="typed" min="80" max="260" step="1" value="98">
     </label>
     <p class="read" id="ask" aria-live="polite">At <b>98 lb</b> I ask the hospital to check the original reading.</p>
-    <figcaption>One patient in the public trial, 11 visits. The slider runs the same two rules as the code. I ask when a weight is more than 6% from every nearby visit, or more than 20% from the patient's usual.</figcaption>
+    <figcaption>One patient in the public trial, 11 visits. The slider runs the same two rules as the code. I ask when a weight is more than 6% from every nearby visit, or more than 27% from the patient's usual.</figcaption>
   </figure>
 </section>
 
@@ -55,7 +54,7 @@
     <h2 id="job">A missed mistake spoils the results, and too many questions get ignored</h2>
     <ol class="three" style="margin-top:clamp(28px,4vw,56px)">
       <li>Hospitals type in thousands of readings. The checks look for the ones that cannot be right, or do not fit the patient.</li>
-      <li>Each one becomes a question. I set a budget first, 3 questions per 100 patients for each measurement.</li>
+      <li>Each one becomes a question. I set a budget of 3 questions per 100 patients for each measurement. It held on the hospitals I tuned on, and pulse and weight went over it on the others.</li>
       <li>The hospital looks at the original record and answers. The checks never change the data.</li>
     </ol>
   </div>
@@ -67,28 +66,30 @@
       <div>
         <h2>I hid 1,300 mistakes and the checks found 1,099</h2>
         <p>Nobody knows every real mistake in a real trial, so I could not score the checks on it. I hid 13 kinds of mistake in a copy, kept the answer key, and counted what came back.</p>
-        <p>I tuned on 9 hospitals and wrote down my targets. Then I ran the other 8 hospitals once, and all four targets were met. The basic checks in a data entry form found 404.</p>
+        <p>I tuned on 9 hospitals, wrote down my targets and tested on 8 others. All four targets were met. The standard checks a data entry system is set up with found 697.</p>
         <p><span class="y">Yellow is the share I missed.</span> A blood pressure that is wrong by a few points looks normal, and only the original paper can settle it.</p>
       </div>
       <figure>
-        <div class="bars found" id="found" role="img" aria-label="Mistakes found out of 100 for each kind. Blood pressure numbers swapped 100, temperature missing its decimal point 100, reading entered twice 100, end date missing 100, side effect ends in the wrong year 100, reading left blank 99, weight in the wrong unit 98, weight digits swapped 95, visit in the wrong year 85, wrong dose 84, weight from another patient 77, blood pressure digits swapped 61, blood pressure last digit wrong 0."></div>
+        <div class="bars found" id="found" role="img" aria-label="Mistakes found out of 100 for each kind. Blood pressure numbers swapped 100, temperature missing its decimal point 100, reading left blank 100, end date missing 100, side effect ends in the wrong year 100, reading entered twice 100, weight in the wrong unit 98, visit in the wrong year 89, weight digits swapped 89, wrong dose 87, weight from another patient 82, blood pressure digits swapped 54, blood pressure last digit wrong 0."></div>
         <figcaption>Mistakes found out of 100 for each kind, 10 rounds, 8 hospitals.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="study">
-    <h2>Two decisions I made</h2>
-    <div class="why" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-      <div><h3>I left 229 follow-ups alone</h3><p>A simple duplicate search flags 230 side effects. I opened them, and 229 were one event followed up at a later visit. The check now asks about 1.</p></div>
-      <div><h3>I compared weight with the visits around it</h3><p>Weight moves slowly, so a typing slip shows up as a jump that is gone by the next visit. On the practice hospitals that raised swapped digits caught from 73% to 93%.</p></div>
+    <h2>Three decisions I made</h2>
+    <div class="why" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+      <div><h3>I left 229 follow&#8209;ups alone</h3><p>A simple duplicate search flags 230 side effects. 229 of them share one reference number, because they are one event followed up at a later visit. The check asks about the other 1.</p></div>
+      <div><h3>I compared weight with the visits around it</h3><p>Weight moves slowly, so a typing slip shows up as a jump that is gone by the next visit. On the hospitals I tuned on, that raised swapped digits caught from 66% to 93%.</p></div>
+      <div><h3>I threw out my first comparison</h3><p>My first version beat a basic form by 53 points. When I reviewed it, the form was too easy to beat. Against a fair set of standard checks the lead is 31 points.</p></div>
     </div>
   </section>
 
   <section class="study">
     <h2>What it cannot do</h2>
-    <p class="after"><span class="y">I made the hidden mistakes myself,</span> so the score covers the kinds I thought of. Real ones will include others.</p>
-    <p>On the trial as published, the checks raise 37 questions about 27 patients. Most could have an ordinary answer, and a blood pressure of 217 may be a real one.</p>
+    <p class="after"><span class="y">I made the hidden mistakes myself,</span> in equal numbers, so the 85% depends on that mix. Real ones will include kinds I did not think of.</p>
+    <p>When a wrong weight repeats for several visits, the check can ask about the wrong visit.</p>
+    <p>On the trial as published, the checks raise 37 questions about 31 patients. Most could have an ordinary answer, and a blood pressure of 217 may be a real one.</p>
     <p>This is one small trial. The dose rule would need rewriting for another.</p>
     <p class="src">Data from the CDISC pilot study, a public example dataset from a trial of a skin patch for Alzheimer's disease, hosted by PHUSE. It was published for practice, so live data may be messier. Built in Python and pandas with AI-assisted development.</p>
   </section>
@@ -100,7 +101,6 @@
   <ul class="links">
     <li><a href="../">My other work</a></li>
     <li><a href="../cv/">Read my CV</a></li>
-    <li><a href="https://github.com/maryclovers/trial-data-checks">Code for the trial checks</a></li>
   </ul>
   <p class="end">Clovers Akitoye, Hull. Updated December 2026.</p>
 </section>

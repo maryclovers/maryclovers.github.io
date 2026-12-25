@@ -336,7 +336,7 @@ if ($('weights')) {
     const w = svg.clientWidth, h = Math.max(250, Math.min(360, w * 0.62)), v = +typed.value;
     const x = i => 34 + i * (w - 56) / (lb.length - 1), y = n => 16 + (270 - n) / 200 * (h - 64);
     // the same two limits the code settled on
-    const jump = Math.min(...nearby.map(n => Math.abs(v - n) / n)) > 0.06, unlike = Math.abs(v - usual) / usual > 0.2;
+    const jump = Math.min(...nearby.map(n => Math.abs(v - n) / n)) > 0.06, unlike = Math.abs(v - usual) / usual > 0.27;
     let s = '';
     for (const n of [100, 150, 200, 250]) s += `<path d="M34 ${y(n)}H${w}" stroke="${RULE}"/><text x="0" y="${y(n) + 5}">${n}</text>`;
     s += `<path d="${lb.map((n, i) => `${i ? 'L' : 'M'}${x(i)} ${y(i === odd ? v : n)}`).join('')}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
@@ -358,18 +358,18 @@ if ($('weights')) {
   draw();
 }
 
-// out of 100 each, final hospitals, seeds 100 to 109
+// out of 100 each, final hospitals, rounds 200 to 209
 const found = [
-  ['Blood pressure numbers swapped', 100], ['Temperature missing its decimal point', 100], ['Reading entered twice', 100],
-  ['End date missing', 100], ['Side effect ends in the wrong year', 100], ['Reading left blank', 99],
-  ['Weight in the wrong unit', 98], ['Weight digits swapped', 95], ['Visit in the wrong year', 85],
-  ['Wrong dose', 84], ['Weight from another patient', 77], ['Blood pressure digits swapped', 61], ['Blood pressure last digit wrong', 0]
+  ['Blood pressure numbers swapped', 100], ['Temperature missing its decimal point', 100], ['Reading left blank', 100],
+  ['End date missing', 100], ['Side effect ends in the wrong year', 100], ['Reading entered twice', 100],
+  ['Weight in the wrong unit', 98], ['Visit in the wrong year', 89], ['Weight digits swapped', 89],
+  ['Wrong dose', 87], ['Weight from another patient', 82], ['Blood pressure digits swapped', 54], ['Blood pressure last digit wrong', 0]
 ];
 if ($('found')) $('found').innerHTML = found.map(([name, n]) =>
   `<div><span>${name}</span><u><i style="width:${n}%"></i>${n < 100 ? `<i style="width:${100 - n}%"></i>` : ''}</u><b>${n}</b></div>`).join('');
 
-// the same score for the home page, next to what a basic form catches
-if ($('checked')) $('checked').innerHTML = [['My checks', 1099], ['Basic form', 404]].map(([name, n]) =>
+// the same score for the home page, next to what standard checks catch
+if ($('checked')) $('checked').innerHTML = [['My checks', 1099], ['Standard checks', 697]].map(([name, n]) =>
   `<div><span>${name}</span><u><i style="width:${n / 13}%"></i><i style="width:${100 - n / 13}%"></i></u><b>${n.toLocaleString('en-GB')}</b></div>`).join('');
 
 scan();
