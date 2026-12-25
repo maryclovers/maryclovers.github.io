@@ -1,5 +1,5 @@
 # builds the public CV for the site from cv.json, in the same look as my Word CV.
-# one page, A4, Calibri. no phone number on the public copy.
+# A4, Calibri, all black, 2 pages at most. no phone number on the public copy.
 #
 #   python3 cv/build_cv.py cv/cv.json cv.pdf
 #
@@ -12,7 +12,6 @@ from docx.oxml.ns import qn
 from docx.shared import Emu, Pt, RGBColor
 
 FONT = 'Calibri'
-GREY = '444444'
 # A4 with the same margins as my Word CV
 PAGE_W, PAGE_H = Emu(7560310), Emu(10692130)
 MARGIN_LR, MARGIN_TB = Emu(654050), Emu(539750)
@@ -40,7 +39,7 @@ def rule_under(p):
     pPr = p._p.get_or_add_pPr()
     bdr = OxmlElement('w:pBdr')
     b = OxmlElement('w:bottom')
-    for k, v in (('w:val', 'single'), ('w:sz', '6'), ('w:space', '1'), ('w:color', '999999')):
+    for k, v in (('w:val', 'single'), ('w:sz', '6'), ('w:space', '1'), ('w:color', '000000')):
         b.set(qn(k), v)
     bdr.append(b)
     pPr.append(bdr)
@@ -55,6 +54,7 @@ def heading(doc, text):
 def entry_line(doc, title, where, dates, text_width):
     # bold title, then where, with the dates pushed to the right edge
     p = para(doc, after=1, before=3)
+    p.paragraph_format.keep_with_next = True
     p.paragraph_format.tab_stops.add_tab_stop(text_width, WD_TAB_ALIGNMENT.RIGHT)
     run(p, title, bold=True)
     if where:
@@ -89,7 +89,7 @@ def build(cv, out_docx):
     run(para(doc, after=1), cv['name'].upper(), size=16, bold=True)
     run(para(doc, after=1), cv['headline'], size=10.5)
     for i, line in enumerate(cv['contact']):
-        run(para(doc, after=4 if i == len(cv['contact']) - 1 else 0), line, size=9.5, color=GREY)
+        run(para(doc, after=4 if i == len(cv['contact']) - 1 else 0), line, size=9.5)
 
     heading(doc, 'Profile')
     run(para(doc, after=1), cv['profile'], size=9.5)
@@ -99,13 +99,14 @@ def build(cv, out_docx):
         for e in sec.get('entries', []):
             entry_line(doc, e['title'], e.get('where', ''), e.get('dates', ''), text_width)
             if e.get('note'):
-                run(para(doc, after=1), e['note'], size=9.5, italic=True, color=GREY)
+                run(para(doc, after=1), e['note'], size=9.5, italic=True)
             for b in e.get('bullets', []):
                 bullet(doc, b)
         for lab in sec.get('lines', []):
             label_line(doc, lab['label'], lab['text'])
         if sec.get('text'):
             run(para(doc, after=1, before=2), sec['text'], size=9.5)
+    doc.core_properties.author = cv['name']
     doc.save(out_docx)
 
 

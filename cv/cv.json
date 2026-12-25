@@ -44,11 +44,19 @@
           ]
         },
         {
+          "title": "Clinical trial data checks",
+          "where": "maryclovers.github.io/trial-data-checks, 2026",
+          "bullets": [
+            "Built 15 checks with AI-assisted development that find likely errors in clinical trial records and write the query for the hospital.",
+            "Tested them by hiding 1,300 mistakes in a public trial dataset. On 8 hospitals kept out of tuning, they found 1,099, against 697 for a standard set of data entry checks."
+          ]
+        },
+        {
           "title": "LLM evaluation of radiology report generation from 3D chest CT",
           "where": "MSc dissertation, 2026",
           "bullets": [
-            "Fine-tuned BioGPT-Large with LoRA on top of frozen ResNet-34, VGG-16 or Med3D encoders and a Q-Former-style bridge, on 1,341 RadGenome-ChestCT volumes, trained on an NVIDIA A100.",
-            "Tested whether the model used the image with blank-input and shuffled-scan controls, three seeds and a paired bootstrap over 409 test studies. Every encoder scored 0.09 to 0.12 BLEU-4, and so did the blank-input model, which showed the language model's learned wording drove the score."
+            "Fine-tuned BioGPT-Large with LoRA on three frozen image encoders, using 1,341 chest CT volumes and an NVIDIA A100.",
+            "Tested whether the model used the image with blank-input and shuffled-scan controls over 409 test studies. Every encoder scored 0.09 to 0.12 BLEU-4, and so did blank input, which showed that learned wording drove the score."
           ]
         },
         {
@@ -70,7 +78,7 @@
         },
         {
           "label": "Evaluation and testing",
-          "text": "control arms, user testing, BLEU, ROUGE, BERTScore, bootstrap intervals, sensitivity and specificity, ROC/AUC"
+          "text": "control arms, test sets with an answer key, user testing, BLEU, ROUGE, BERTScore, bootstrap intervals, sensitivity and specificity, ROC/AUC"
         },
         {
           "label": "Engineering",
@@ -90,7 +98,7 @@
           "where": "University of Hull",
           "dates": "2025 – 2026 (award Jan 2027)",
           "bullets": [
-            "AI as a Medical Device (85%); Fundamentals of Data Science (Distinction); Medical Imaging and AI. Dissertation: Structured Radiology Report Summarisation from Chest CT Using RadGenome-ChestCT."
+            "AI as a Medical Device (85%); Fundamentals of Data Science (Distinction); Medical Imaging and AI."
           ]
         },
         {

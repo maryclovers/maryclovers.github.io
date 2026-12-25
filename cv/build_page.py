@@ -18,7 +18,7 @@ def text(s):
     # turn emails and web addresses into links
     s = html.escape(s)
     s = re.sub(r'([\w.]+@[\w.]+\w)', r'<a href="mailto:\1">\1</a>', s)
-    return re.sub(r'(?<![\w@/.])((?:linkedin\.com/in|github\.com)/[\w-]+|maryclovers\.(?:github\.io|com))', r'<a href="https://\1">\1</a>', s)
+    return re.sub(r'(?<![\w@/.])((?:linkedin\.com/in|github\.com)/[\w/-]*\w|maryclovers\.(?:github\.io|com)(?:/[\w-]+)?)', r'<a href="https://\1">\1</a>', s)
 
 
 body = [f'<h1>{text(cv["name"])}</h1>', f'<p>{text(cv["headline"])}</p>'] + [f'<p>{text(c)}</p>' for c in cv['contact']]
