@@ -322,6 +322,56 @@ function pile(id, unique, seed) {
 pile('written', 99, 5);
 pile('generated', 3, 11);
 
+/* 8. trial data checks (trial-data-checks repository)
+   one patient's weight in lb, as published. the second value is the odd one. */
+
+if ($('weights')) {
+  const visits = ['Screening', 'Baseline', '2', '4', '6', '8', '12', '16', '20', '24', '26'];
+  const lb = [172, 98, 174, 173, 175, 171, 170, 171, 171, 171.5, 179.5], odd = 1;
+  const others = lb.filter((_, i) => i !== odd).sort((a, b) => a - b);
+  const usual = (others[4] + others[5]) / 2, nearby = [lb[0], lb[2], lb[3]];
+  const svg = $('weights'), typed = $('typed'), ask = $('ask');
+
+  const draw = () => {
+    const w = svg.clientWidth, h = Math.max(250, Math.min(360, w * 0.62)), v = +typed.value;
+    const x = i => 34 + i * (w - 56) / (lb.length - 1), y = n => 16 + (270 - n) / 200 * (h - 64);
+    // the same two limits the code settled on
+    const jump = Math.min(...nearby.map(n => Math.abs(v - n) / n)) > 0.06, unlike = Math.abs(v - usual) / usual > 0.2;
+    let s = '';
+    for (const n of [100, 150, 200, 250]) s += `<path d="M34 ${y(n)}H${w}" stroke="${RULE}"/><text x="0" y="${y(n) + 5}">${n}</text>`;
+    s += `<path d="${lb.map((n, i) => `${i ? 'L' : 'M'}${x(i)} ${y(i === odd ? v : n)}`).join('')}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+    lb.forEach((n, i) => { if (i !== odd) s += `<circle cx="${x(i)}" cy="${y(n)}" r="6" fill="${INK}"/>`; });
+    s += `<circle cx="${x(odd)}" cy="${y(v)}" r="10" fill="${jump || unlike ? PAPER : INK}" stroke="${INK}" stroke-width="4"/>`;
+    s += `<text x="${x(odd) + 18}" y="${y(v) + 6}" class="big">${v} lb</text>`;
+    visits.forEach((name, i) => { if (i > 1 && (w > 420 || i % 2 === 0)) s += `<text x="${x(i)}" y="${h - 22}" text-anchor="middle">${name}</text>`; });
+    s += `<text x="${x(2)}" y="${h - 3}">week of the trial</text>`;
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.style.height = h + 'px';
+    svg.innerHTML = s;
+    ask.innerHTML = jump || unlike
+      ? `At <b>${v} lb</b> I ask the hospital to check the original reading.`
+      : v === 172 ? `At <b>172 lb</b> it matches the visits around it, so I ask nothing.`
+      : `At <b>${v} lb</b> I ask nothing. <span class="y">If it is a slip, it gets through.</span>`;
+  };
+  typed.addEventListener('input', draw);
+  new ResizeObserver(draw).observe(svg);
+  draw();
+}
+
+// out of 100 each, final hospitals, seeds 100 to 109
+const found = [
+  ['Blood pressure numbers swapped', 100], ['Temperature missing its decimal point', 100], ['Reading entered twice', 100],
+  ['End date missing', 100], ['Side effect ends in the wrong year', 100], ['Reading left blank', 99],
+  ['Weight in the wrong unit', 98], ['Weight digits swapped', 95], ['Visit in the wrong year', 85],
+  ['Wrong dose', 84], ['Weight from another patient', 77], ['Blood pressure digits swapped', 61], ['Blood pressure last digit wrong', 0]
+];
+if ($('found')) $('found').innerHTML = found.map(([name, n]) =>
+  `<div><span>${name}</span><u><i style="width:${n}%"></i>${n < 100 ? `<i style="width:${100 - n}%"></i>` : ''}</u><b>${n}</b></div>`).join('');
+
+// the same score for the home page, next to what a basic form catches
+if ($('checked')) $('checked').innerHTML = [['My checks', 1099], ['Basic form', 404]].map(([name, n]) =>
+  `<div><span>${name}</span><u><i style="width:${n / 13}%"></i><i style="width:${100 - n / 13}%"></i></u><b>${n.toLocaleString('en-GB')}</b></div>`).join('');
+
 scan();
 thread();
 tablets();

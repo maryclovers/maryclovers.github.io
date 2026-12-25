@@ -188,6 +188,15 @@ thead th{border-bottom:2px solid var(--ink)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.scanbar,.top nav{display:none}}
 
+/* trial data checks. the bars are the same as the damage classifier, with the number at the end */
+.weights{display:block;width:100%;overflow:visible;margin-bottom:10px}
+.weights text{font:400 14px var(--body);fill:var(--soft)}
+.weights .big{font:600 20px var(--display);fill:var(--ink)}
+.found div{grid-template-columns:minmax(7.5em,38%) minmax(0,1fr) 2.8em}
+.found b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.found u i:first-child[style="width:0%"]{display:none}
+.found u i:first-child[style="width:0%"]+i{border-left:1.5px solid var(--ink)}
+
 /* cv page. the cv keeps its own plain look, black on white, whatever the site does */
 .cvbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 28px;padding-block:clamp(12px,2vw,24px) 26px}
 .cvbar p{margin:0}
