@@ -1,9 +1,30 @@
 // every drawing on the site. plain javascript, no libraries.
 // the numbers come from my notebooks, and each block says which one.
 
-const INK = '#10302a', PAPER = '#f8faf6', GREEN = '#7fb8a4', RULE = '#a9bdb2';
+const INK = '#1d1d1f', PAPER = '#ffffff', BLUE = '#0071e3', RULE = '#d2d2d7', PENCIL = '#c7c7cc';
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// the filled part of a slider stops where the knob is
+const paint = el => el.style.setProperty('--at', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+document.querySelectorAll('input[type=range]').forEach(el => { paint(el); el.addEventListener('input', () => paint(el)); });
+
+// a spring. it always starts from where the thing is now, so you can interrupt it.
+// response is roughly how many seconds it takes. bounce 1 means none, lower means more.
+function spring(x) {
+  return {
+    x, v: 0, to: x, response: 0.4, bounce: 1,
+    step(dt) {
+      const w = 2 * Math.PI / this.response;
+      for (let left = Math.min(dt, 0.05); left > 0; left -= 0.004) {   // small steps keep it steady
+        const t = Math.min(left, 0.004);
+        this.v += (w * w * (this.to - this.x) - 2 * this.bounce * w * this.v) * t;
+        this.x += this.v * t;
+      }
+    },
+    land() { this.x = this.to; this.v = 0; }
+  };
+}
 
 // same seed, same drawing on every visit
 function seeded(n) {
@@ -80,18 +101,25 @@ function scan() {
   const canvas = $('scan');
   if (!canvas) return;
   const ctx = canvas.getContext('2d'), slider = $('slice'), button = $('take'), read = $('read');
-  const rows = 78, cols = 300;
-  let field = [], amount = 1, target = 1;
+  const rows = 78;
+  let cols = 300;
+  const depth = spring(+slider.value);   // 0 is the top of the chest, 100 is the base
+  const amount = spring(1);              // 1 is the scan, 0 is blank
+  let field = [], held = null, last = 0, running = false;
 
-  function sample() {
-    const z = slider.value / 100;
+  // half the detail while it moves, all of it once it stops. you cannot see the difference mid-drag
+  function sample(detail = 300) {
+    cols = detail;
+    const z = depth.x / 100;
     const near = vessels
       .map(v => ({ ...v, fade: 1 - Math.abs(v.z - z) / 0.11 }))
       .filter(v => v.fade > 0.2);
     field = [];
     for (let j = 0; j < rows; j++) {
       const y = ((j + 0.5) / rows * 2 - 1) * 0.76, row = new Float32Array(cols + 1);
-      for (let i = 0; i <= cols; i++) row[i] = density(i / cols * 2 - 1, y, z, near);
+      // only the vessels that cross this row, so it keeps up with a finger
+      const here = near.filter(v => y > Math.min(v.y, v.y2) - v.size * 2 && y < Math.max(v.y, v.y2) + v.size * 2);
+      for (let i = 0; i <= cols; i++) row[i] = density(i / cols * 2 - 1, y, z, here);
       field.push(row);
     }
   }
@@ -101,10 +129,13 @@ function scan() {
     const w = Math.round(box.width * dpr), h = Math.round(box.height * dpr);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = INK;
+    // white on black, like a real ct. the lines fade out at the sides
+    const light = ctx.createLinearGradient(0, 0, w, 0);
+    [[0, 0], [0.08, 1], [0.92, 1], [1, 0]].forEach(([at, a]) => light.addColorStop(at, `rgb(245 245 247 / ${a})`));
+    ctx.fillStyle = light;
     const gap = h / rows, thin = 0.32 * dpr;
     field.forEach((row, j) => {
-      const y = (j + 0.5) * gap, half = v => thin + v * amount * gap * 0.47;
+      const y = (j + 0.5) * gap, half = v => thin + v * amount.x * gap * 0.47;
       ctx.beginPath();
       ctx.moveTo(0, y);
       for (let i = 0; i <= cols; i++) ctx.lineTo(i / cols * w, y - half(row[i]));
@@ -113,24 +144,89 @@ function scan() {
     });
   }
 
-  function settle() {
-    amount += (target - amount) * 0.16;
-    if (still || Math.abs(target - amount) < 0.004) amount = target;
+  // one loop for both springs. it stops when nothing is moving.
+  function tick(now) {
+    const dt = (now - last) / 1000, was = depth.x;
+    last = now;
+    if (!held) {
+      depth.step(dt);
+      if (Math.abs(depth.to - depth.x) < 0.05 && Math.abs(depth.v) < 0.5) depth.land();
+    }
+    amount.step(dt);
+    if (Math.abs(amount.to - amount.x) < 0.003 && Math.abs(amount.v) < 0.02) amount.land();
+    running = !!held || depth.x !== depth.to || amount.x !== amount.to;
+    if (depth.x !== was || held || cols < 300) { sample(running ? 150 : 300); slider.value = depth.x; paint(slider); }
     draw();
-    if (amount !== target) requestAnimationFrame(settle);
+    if (running) requestAnimationFrame(tick);
   }
+  function go() {
+    if (still) { if (!held) depth.land(); amount.land(); }
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(tick);
+  }
+
+  // drag the scan. side to side moves through the chest, up and down is left for scrolling.
+  // past either end it gives a little and gets heavier, so you can feel that it stops there.
+  const give = over => over * 55 / (100 + 0.55 * Math.abs(over));
+  const soften = x => x < 0 ? give(x) : x > 100 ? 100 + give(x - 100) : x;
+
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button || held) return;
+    canvas.setPointerCapture(e.pointerId);
+    canvas.classList.add('held');
+    held = { id: e.pointerId, from: e.clientX, start: depth.x, trail: [[performance.now(), depth.x]] };
+    depth.to = depth.x; depth.v = 0;   // catch it, even while it is still moving
+    go();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!held || e.pointerId !== held.id) return;
+    depth.x = depth.to = soften(held.start + (e.clientX - held.from) / canvas.clientWidth * 100);
+    held.trail.push([performance.now(), depth.x]);
+    if (held.trail.length > 8) held.trail.shift();
+  });
+  const drop = e => {
+    if (!held || e.pointerId !== held.id) return;
+    // speed over the last tenth of a second. holding still before letting go means no throw
+    const now = performance.now(), recent = held.trail.filter(([t]) => now - t < 100);
+    const [t0, x0] = recent[0] || [now, depth.x];
+    depth.v = recent.length > 1 && e.type === 'pointerup' ? (depth.x - x0) / Math.max(0.016, (now - t0) / 1000) : 0;
+    const rest = depth.x + depth.v * 0.165;   // where the throw would carry it
+    depth.to = Math.max(0, Math.min(100, rest));
+    depth.response = 0.5;
+    depth.bounce = rest === depth.to ? 1 : 0.8;   // it only bounces off an end
+    held = null;
+    canvas.classList.remove('held');
+    go();
+  };
+  canvas.addEventListener('pointerup', drop);
+  canvas.addEventListener('pointercancel', drop);
 
   // ResNet-34, mean test BLEU-4 over 3 seeds (chest-ct-report-generation)
   button.addEventListener('click', () => {
-    target = target ? 0 : 1;
-    button.textContent = target ? 'Take the scan away' : 'Put the scan back';
-    read.innerHTML = target
+    amount.to = amount.to ? 0 : 1;
+    button.textContent = amount.to ? 'Take the scan away' : 'Put the scan back';
+    read.innerHTML = amount.to
       ? 'With the scan, the report scores <b>0.1245</b>.'
       : 'With no scan at all, it still scores <b class="y">0.1147</b>.';
-    settle();
+    go();
   });
-  slider.addEventListener('input', () => { sample(); draw(); });
+  slider.addEventListener('input', () => { depth.to = +slider.value; depth.land(); sample(); draw(); });
   new ResizeObserver(draw).observe(canvas);
+
+  // the first time you see it, it slides into place, which shows that it moves
+  if (!still) {
+    const rest = depth.x;
+    depth.x = depth.to = rest - 26;
+    new IntersectionObserver(([seen], watch) => {
+      if (!seen.isIntersecting) return;
+      watch.disconnect();
+      if (held || depth.x !== rest - 26) return;   // already being moved, leave it alone
+      depth.response = 1.1; depth.bounce = 1; depth.to = rest;
+      go();
+    }, { threshold: 0.45 }).observe(canvas);
+  }
   sample();
   draw();
 }
@@ -145,31 +241,31 @@ function thread() {
   const r = seeded(7), W = 1200, H = 430;
   let back = '', front = '', ties = '';
 
-  const sheet = (x, y, w, h, tilt, lines, fill) => {
-    let s = `<g transform="translate(${x} ${y}) rotate(${tilt})"><path d="M0 0h${w}v${h}H0z" fill="${fill}" stroke="${PAPER}" stroke-width="2"/>`;
-    for (let i = 0; i < lines; i++)
-      s += `<path d="M20 ${30 + i * 17}h${Math.round((w - 40) * (0.55 + 0.45 * r()))}" stroke="${PAPER}" stroke-width="1.6" opacity=".55"/>`;
+  const page = (x, y, w, h, stroke = RULE) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${PAPER}" stroke="${stroke}" stroke-width="1.5"/>`;
+  const sheet = (x, y, tilt) => {
+    let s = `<g transform="translate(${x} ${y}) rotate(${tilt})">${page(0, 0, 176, 262)}`;
+    for (let i = 0; i < 13; i++)
+      s += `<path d="M20 ${30 + i * 17}h${Math.round(136 * (0.55 + 0.45 * r()))}" stroke="${PENCIL}" stroke-width="3" stroke-linecap="round"/>`;
     return s + '</g>';
   };
-  back += sheet(16, 74, 176, 262, -7, 13, INK) + sheet(92, 58, 176, 262, -2, 13, INK) + sheet(178, 66, 176, 262, 4, 13, INK);
+  back += sheet(16, 74, -7) + sheet(92, 58, -2) + sheet(178, 66, 4);
 
   // four lines of the answer, each one tied back to a line in a document
   const from = [[182, 122], [228, 180], [252, 232], [196, 292]];
   from.forEach(([x, y], i) => {
     const ty = 118 + i * 62;
-    back += `<path d="M${x} ${y}h84" stroke="${GREEN}" stroke-width="6"/>`;
-    ties += `<path d="M${x + 84} ${y}C${x + 190} ${y} ${380} ${ty} ${470} ${ty}" fill="none" stroke="${GREEN}" stroke-width="2.5"/>`;
-    front += `<path d="M470 ${ty - 9}h18v18h-18z" fill="${GREEN}"/>`
-      + `<path d="M506 ${ty - 6}h${[196, 172, 204, 150][i]}M506 ${ty + 8}h${[120, 150, 92, 128][i]}" stroke="${INK}" stroke-width="3"/>`;
+    back += `<path d="M${x} ${y}h84" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>`;
+    ties += `<path d="M${x + 84} ${y}C${x + 190} ${y} ${380} ${ty} ${470} ${ty}" fill="none" stroke="${BLUE}" stroke-width="2.5"/>`;
+    front += `<circle cx="479" cy="${ty}" r="8" fill="${BLUE}"/>`
+      + `<path d="M506 ${ty - 6}h${[196, 172, 204, 150][i]}M506 ${ty + 8}h${[120, 150, 92, 128][i]}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
   });
-  const slip = `<path d="M446 62h296v300H446z" fill="${PAPER}"/>`;
+  const slip = page(446, 62, 296, 300);
 
   // the person signs
-  const sign = `<path d="M742 212h128" stroke="${PAPER}" stroke-width="2.5"/>`
-    + `<path d="M870 92h306v240H870z" fill="none" stroke="${PAPER}" stroke-width="2.5"/>`
-    + `<path d="M902 132h170M902 156h232M902 180h140" stroke="${PAPER}" stroke-width="1.6" opacity=".55"/>`
-    + `<path d="M902 292h242" stroke="${PAPER}" stroke-width="1.6"/>`
-    + `<path d="M916 280c14-40 34-62 40-50s-22 52-10 52 24-40 34-40-6 34 6 34 16-28 26-28-2 26 10 24 14-60 26-62-14 60 0 62 20-24 32-24 4 18 18 16 18-14 34-20" fill="none" stroke="${PAPER}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const sign = `<path d="M742 212h128" stroke="${PENCIL}" stroke-width="2.5"/>${page(870, 92, 306, 240)}`
+    + `<path d="M902 132h170M902 156h232M902 180h140" stroke="${PENCIL}" stroke-width="3" stroke-linecap="round"/>`
+    + `<path d="M902 292h242" stroke="${PENCIL}" stroke-width="1.6"/>`
+    + `<path d="M916 280c14-40 34-62 40-50s-22 52-10 52 24-40 34-40-6 34 6 34 16-28 26-28-2 26 10 24 14-60 26-62-14 60 0 62 20-24 32-24 4 18 18 16 18-14 34-20" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
   svg.setAttribute('viewBox', `0 0 ${W} ${H - 26}`);
   svg.innerHTML = back + ties + slip + front + sign;
 }
@@ -209,8 +305,11 @@ function tablets() {
   const table = {   // threshold: [glioblastomas caught, false alarms]
     3: [66, 21], 4: [65, 18], 5: [64, 17], 6: [64, 15], 7: [56, 14]
   };
+  // the tablets are made once, so each one can turn when its patient changes side
   const fill = (id, total, off) => {
-    $(id).innerHTML = Array.from({ length: total }, (_, i) => `<i${i >= total - off ? ' class="off"' : ''}></i>`).join('');
+    const tray = $(id);
+    if (!tray.children.length) tray.innerHTML = '<i></i>'.repeat(total);
+    [...tray.children].forEach((tablet, i) => tablet.classList.toggle('off', i >= total - off));
   };
   const show = () => {
     const [caught, alarms] = table[slider.value];
@@ -371,6 +470,46 @@ if ($('found')) $('found').innerHTML = found.map(([name, n]) =>
 // the same score for the home page, next to what standard checks catch
 if ($('checked')) $('checked').innerHTML = [['My checks', 1099], ['Standard checks', 697]].map(([name, n]) =>
   `<div><span>${name}</span><u><i style="width:${n / 13}%"></i><i style="width:${100 - n / 13}%"></i></u><b>${n.toLocaleString('en-GB')}</b></div>`).join('');
+
+/* 9. the menu. on a phone the links fold away behind one button */
+
+const bar = document.querySelector('.float');
+if (bar) {
+  document.documentElement.classList.add('js');
+  const nav = bar.querySelector('nav'), more = document.createElement('button');
+  nav.id = 'links';
+  more.className = 'more';
+  more.type = 'button';
+  more.setAttribute('aria-controls', 'links');
+  more.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 6.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const set = open => {
+    nav.classList.toggle('shown', open);
+    more.setAttribute('aria-expanded', open);
+    more.setAttribute('aria-label', open ? 'Close the menu' : 'Open the menu');
+  };
+  more.addEventListener('click', () => set(!nav.classList.contains('shown')));
+  nav.addEventListener('click', e => e.target.closest('a') && set(false));
+  document.addEventListener('pointerdown', e => bar.contains(e.target) || set(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('shown')) { set(false); more.focus(); } });
+  nav.before(more);
+  set(false);
+}
+
+// the menu greys out the part of the page you are in
+
+const parts = [...document.querySelectorAll('.float nav a[href^="#"]')].map(a => [a, $(a.hash.slice(1))]);
+if (parts.length) {
+  const where = () => {
+    const end = innerHeight + scrollY >= document.body.scrollHeight - 4;
+    const now = parts.filter(([, part]) => end || part.getBoundingClientRect().top < innerHeight * 0.4).pop();
+    parts.forEach(p => p === now ? p[0].setAttribute('aria-current', 'location') : p[0].removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', where, { passive: true });
+  where();
+}
+
+// iphones only show the pressed state if something on the page listens for touch
+document.addEventListener('touchstart', () => {}, { passive: true });
 
 scan();
 thread();

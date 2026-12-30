@@ -6,15 +6,15 @@
 <title>Is this trial going to finish on time? | Clovers Akitoye</title>
 <meta name="description" content="A dashboard that forecasts when a made-up clinical trial will finish recruiting, and which countries could help.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
-<style>#wait{font:1.125rem/1.5 system-ui,sans-serif;color:#10302a;max-width:34rem;margin:18vh auto;padding:0 1.25rem}</style>
+<style>#wait{font:1.0625rem/1.5 -apple-system,system-ui,sans-serif;color:#1d1d1f;max-width:34rem;margin:18vh auto;padding:0 1.25rem}</style>
 </head>
-<body style="background:#e3ebe4">
+<body style="background:#fff">
 <div id="root"><p id="wait">Loading. This runs Python inside your browser, so the first time takes up to a minute.</p></div>
 <script type="module">
 import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
 const files = {};
 for (const name of ["app.py", "forecast.py", "data/enrolment.csv", "data/register.csv", "data/downloaded.txt"]) files[name] = { url: name };
-files[".streamlit/config.toml"] = '[theme]\nbase="light"\nprimaryColor="#1d6a56"\nbackgroundColor="#e3ebe4"\nsecondaryBackgroundColor="#f8faf6"\ntextColor="#10302a"\n[client]\ntoolbarMode="minimal"\n';
+files[".streamlit/config.toml"] = '[theme]\nbase="light"\nprimaryColor="#0071e3"\nbackgroundColor="#ffffff"\nsecondaryBackgroundColor="#f5f5f7"\ntextColor="#1d1d1f"\n[client]\ntoolbarMode="minimal"\n';
 mount({ requirements: ["pandas", "altair"], entrypoint: "app.py", files }, document.getElementById("root"));
 </script>
 </body>

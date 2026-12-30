@@ -9,7 +9,7 @@ import streamlit as st
 from forecast import by_hospital, countries, finish, forecast
 
 HERE = Path(__file__).parent
-INK, SOFT, SHORT = "#10302a", "#7d9a8f", "#e0a800"  # yellow only means behind
+INK, SOFT, SHORT = "#1d1d1f", "#86868b", "#e0a800"  # yellow only means behind
 
 st.set_page_config(page_title="Is this trial going to finish on time?", layout="wide")
 

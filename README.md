@@ -13,12 +13,13 @@ Plain HTML, one stylesheet and one JavaScript file. No framework and no build st
 - `life-hq/` shows the dashboard I designed and built. Every picture on it comes from a demo copy with made-up data
 - `trial-data-checks/` shows the clinical trial data checks, with one patient's weight you can change
 - `projects/` lists the things I built for real jobs, each with what it got wrong
-- `patient-diary/` is a copy of the evening diary from [its own repository](https://github.com/maryclovers/patient-diary)
+- `patient-diary/` is a copy, in this site's look, of the evening diary from [its own repository](https://github.com/maryclovers/patient-diary)
 - `trial-recruitment/` is a copy of the [recruitment dashboard](https://github.com/maryclovers/trial-recruitment-dashboard). It is a Streamlit app that runs inside the browser, so there is no server behind it
 - `cv/` is my CV as a web page, so it reads properly on a phone
 - `style.css` holds the whole look, including the one rule that matters. Yellow only marks where a project fell short
 - `site.js` draws every figure in code. The numbers sit next to the drawing that uses them, with the name of the repository they came from
-- `fonts/` holds Besley and Atkinson Hyperlegible Next, both under the SIL Open Font License
+- The scan on the home page can be dragged. It runs on a small spring in `site.js`, no library, and nothing glides on its own for anyone who asks their device for less motion
+- `fonts/` holds Inter, under the SIL Open Font License. iPhones and Macs use their own system font, and everyone else gets Inter.
 - `og.png` is the link preview image
 
 The chest scan on the home page is invented. It is drawn from a few ellipses and curves, and no patient data is involved.

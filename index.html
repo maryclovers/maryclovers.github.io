@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clovers Akitoye, AI engineer</title>
 <meta name="description" content="Clovers Akitoye builds AI agents and tests whether they read what they are given. Pharma Technical Quality at Roche, MSc AI for Healthcare, pharmacist by training.">
-<meta name="theme-color" content="#e3ebe4">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Clovers Akitoye, AI engineer">
 <meta property="og:description" content="I build AI agents and test whether they read what they are given.">
 <meta property="og:type" content="website">
@@ -13,19 +13,18 @@
 <meta property="og:image" content="https://maryclovers.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 
-<header class="wrap top">
+<header class="wrap top float">
   <a href="./">Clovers Akitoye</a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
     <a href="projects/">Projects</a>
     <a href="#background">Background</a>
-    <a href="cv/">CV</a>
+    <a class="pill" href="cv/">CV</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -44,11 +43,11 @@
     </ul>
   </div>
   <figure>
-    <canvas id="scan" role="img" aria-label="Line drawing of a chest CT slice, showing the lungs, heart, spine and ribs"></canvas>
+    <div class="screen"><canvas id="scan" role="img" aria-label="Line drawing of a chest CT slice, showing the lungs, heart, spine and ribs"></canvas></div>
     <p class="read" id="read" aria-live="polite">With the scan, the report scores <b>0.1245</b>.</p>
     <div class="scanbar">
       <button class="press" id="take" type="button">Take the scan away</button>
-      <label class="slide">Move down through the chest
+      <label class="slide">Drag the scan to move down through the chest
         <input type="range" id="slice" min="0" max="100" value="58">
       </label>
     </div>
@@ -85,7 +84,7 @@
         <h2>The report writer scored in the same range without the scan</h2>
         <p>A vision-language model that writes chest CT reports. I fine-tuned BioGPT-Large with LoRA on top of three frozen image encoders, then ran it against blank input and shuffled scans.</p>
         <p>Most of the score came from learned report wording. The same check matters for any AI system, because a confident answer can still ignore its input.</p>
-        <p><a href="dissertation.html">Read the full study</a></p>
+        <p><a class="go" href="dissertation.html">Read the full study</a></p>
         <p class="src">MSc dissertation, University of Hull, 2026</p>
       </div>
       <figure>
@@ -106,7 +105,7 @@
           <input type="range" id="threshold" min="3" max="7" step="1" value="5">
           <div class="ticks" aria-hidden="true"><span>0.3</span><span>0.4</span><span>0.5</span><span>0.6</span><span>0.7</span></div>
         </div>
-        <p class="after"><a href="https://github.com/maryclovers/tcga-glioma-grading">Code for the glioma study</a></p>
+        <p class="after"><a class="go" href="https://github.com/maryclovers/tcga-glioma-grading">Code for the glioma study</a></p>
         <p class="src">AI as a Medical Device module, marked 85%</p>
       </div>
       <figure>
@@ -129,7 +128,7 @@
         <h2>Finding the typing mistakes in a clinical trial</h2>
         <p>I hid mistakes in a public trial and kept the answer key. My checks compare each reading with the same patient's other readings, then write the question to send back to the hospital.</p>
         <p>They missed every blood pressure that was only a few points off, because it still looks normal.</p>
-        <p><a href="trial-data-checks/">Try it on one patient's weight</a></p>
+        <p><a class="go" href="trial-data-checks/">Try it on one patient's weight</a></p>
       </div>
     </div>
   </section>
@@ -144,7 +143,7 @@
         <h2>Life HQ, the dashboard I run my days from</h2>
         <p>I designed and built it as a hosted web app with its own database. A scheduled AI agent runs every morning and writes its results back for me to review.</p>
         <p>I built it, and then I built a second version for a friend.</p>
-        <p style="margin:0"><a href="life-hq/">See how it looks</a></p>
+        <p style="margin:0"><a class="go" href="life-hq/">See how it looks</a></p>
       </div>
     </div>
   </section>
@@ -153,11 +152,11 @@
     <h2>14 more, each for a problem at work</h2>
     <p class="after">You can try four of them on your phone.</p>
     <div class="why">
-      <div><h3>It reads the delivery note and asks before it trusts it</h3><p>A photo of a delivery note goes in, and anything that does not match the order comes back as a question. It stopped all 41 hidden mistakes on 50 new notes.</p><p><a href="https://delivery-checker-one.vercel.app">Try the delivery checker</a></p></div>
-      <div><h3>A warning before sepsis starts</h3><p>It learned in one hospital and was tested in another. It warned about 35 in every 100 patients who got sepsis, usually 13 hours early. <span class="y">Only 1 alarm in 10 was right.</span></p><p><a href="https://github.com/maryclovers/early-warning">Code for the early warning</a></p></div>
-      <div><h3>The answer was no clear difference</h3><p>69,962 hospital patients with diabetes, and a plan I wrote before I looked. A simple comparison found something. A fair one did not, so that is what I reported.</p><p><a href="https://github.com/maryclovers/diabetes-readmissions">Code for the hospital study</a></p></div>
+      <div><h3>It reads the delivery note and asks before it trusts it</h3><p>A photo of a delivery note goes in, and anything that does not match the order comes back as a question. It stopped all 41 hidden mistakes on 50 new notes.</p><p><a class="go" href="https://delivery-checker-one.vercel.app">Try the delivery checker</a></p></div>
+      <div><h3>A warning before sepsis starts</h3><p>It learned in one hospital and was tested in another. It warned about 35 in every 100 patients who got sepsis, usually 13 hours early. <span class="y">Only 1 alarm in 10 was right.</span></p><p><a class="go" href="https://github.com/maryclovers/early-warning">Code for the early warning</a></p></div>
+      <div><h3>The answer was no clear difference</h3><p>69,962 hospital patients with diabetes, and a plan I wrote before I looked. A simple comparison found something. A fair one did not, so that is what I reported.</p><p><a class="go" href="https://github.com/maryclovers/diabetes-readmissions">Code for the hospital study</a></p></div>
     </div>
-    <p class="after"><a href="projects/">See all of the projects</a></p>
+    <p class="after"><a class="go" href="projects/">See all of the projects</a></p>
   </section>
 
   <section class="study">
@@ -168,37 +167,37 @@
         <p>A neural network that sorts 7,200 photographs of damaged vehicles into six classes. With class weights, recall on the rare cracks reached 0.71, but only 0.12 of its crack calls were right.</p>
         <div class="bars" id="cars" role="img" aria-label="Recall by class. Scratch 0.43, dent 0.42, glass shatter 0.94, lamp broken 0.76, tyre flat 0.89, crack 0.71."></div>
         <p class="note">Bar length is the number of test images, 1,440 in total. Yellow is the share it missed.</p>
-        <p><a href="https://github.com/maryclovers/vehicle-damage-cnn">Code for the damage classifier</a></p>
+        <p><a class="go" href="https://github.com/maryclovers/vehicle-damage-cnn">Code for the damage classifier</a></p>
       </article>
       <article>
         <h3>Measuring what each filter does to a brain MRI</h3>
         <p>I cleaned one scan three ways and measured the noise left behind each time. The bilateral filter removed the most, and it also moved furthest from the original image.</p>
         <div class="trace" id="noise"></div>
         <p class="note">Noise in white matter, drawn to the measured size.</p>
-        <p><a href="https://github.com/maryclovers/medical-image-processing">Code for the MRI study</a></p>
+        <p><a class="go" href="https://github.com/maryclovers/medical-image-processing">Code for the MRI study</a></p>
       </article>
       <article>
         <h3>A link for every guest</h3>
         <svg class="drawn" id="post" viewBox="0 0 620 170" role="img" aria-label="Drawing of a dinner table with six places, each with a different name card"></svg>
         <p>The invitation site for my birthday dinner. Each guest had a private link, a preview card with their name on it, and their own reply. Built with Next.js, TypeScript and Supabase.</p>
-        <p><a href="https://github.com/maryclovers/personalised-invite-site">Code for the invitation site</a></p>
+        <p><a class="go" href="https://github.com/maryclovers/personalised-invite-site">Code for the invitation site</a></p>
       </article>
       <article>
         <h3>The simplest model predicted spending best</h3>
         <p>Three models, 5,000 streaming customers. I kept the one I could explain.</p>
         <div class="dots" id="spend"></div>
         <p class="note">R² on the test set.</p>
-        <p><a href="https://github.com/maryclovers/customer-behaviour-ml">Code for the customer study</a></p>
+        <p><a class="go" href="https://github.com/maryclovers/customer-behaviour-ml">Code for the customer study</a></p>
       </article>
       <article>
         <h3>A very small test that caught all 35 malignant tumours</h3>
         <p>Lowering the threshold to 0.3 caught every malignant breast tumour in the test split and wrongly flagged 3 of the 19 benign ones. <span class="y">54 cases is too few to promise that again.</span></p>
-        <p><a href="https://github.com/maryclovers/wbc-breast-cancer-classification">Code for the breast cancer study</a></p>
+        <p><a class="go" href="https://github.com/maryclovers/wbc-breast-cancer-classification">Code for the breast cancer study</a></p>
       </article>
       <article>
         <h3>Cleaning a census before trusting it</h3>
         <p>Negative ages, married children and missing religions, each fixed or flagged with a reason. Compared with national figures, the cleaned data looks like a university town.</p>
-        <p><a href="https://github.com/maryclovers/census-demographic-analysis">Code for the census study</a></p>
+        <p><a class="go" href="https://github.com/maryclovers/census-demographic-analysis">Code for the census study</a></p>
       </article>
     </div>
   </section>
