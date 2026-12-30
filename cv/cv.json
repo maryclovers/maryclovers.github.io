@@ -47,12 +47,13 @@
           "title": "Tested tools for health and trial teams",
           "where": "maryclovers.github.io/projects, 2026",
           "bullets": [
-            "Built 12 projects and published what each one found and where it fell short.",
+            "Built 14 projects and published what each one found and where it fell short.",
             "Delivery note checker, live at delivery-checker-one.vercel.app. It compares a photo of the note with the order and a person approves the stock. Stopped all 41 hidden mistakes on 50 new made-up notes.",
             "Read-only MCP connector that lets an AI assistant answer questions from a trial database. All 10 test answers matched a separate check.",
             "Fine-tuned a small medical language model (SapBERT) with LoRA on a CPU to sort side effects into 12 body systems. It got 400 of 416 unseen notes right, level with a large general model at 394.",
             "Sepsis early warning trained at one hospital and tested at another. At the same number of false alarms it warned about 43 in every 100 sepsis patients, against 36 for NEWS2.",
             "Readmission study of 69,962 patients with diabetes. Wrote the plan first, balanced the groups with propensity weighting and found no clear difference.",
+            "NHS waiting list dashboard for Hull from 13 months of public data, live at maryclovers.github.io/waiting-list. All 975 totals checked match the ones NHS England published.",
             "Rewrote the clinical trial checks as 16 SQL queries, which agreed with the Python version on every question and found a duplicate visit it had missed."
           ]
         },
@@ -99,7 +100,7 @@
         },
         {
           "label": "Tools used in my projects",
-          "text": "SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, Playwright, OCR"
+          "text": "SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, n8n, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, Excel, Playwright, OCR"
         },
         {
           "label": "AI governance and regulated work",

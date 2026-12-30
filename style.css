@@ -223,6 +223,7 @@ a.press:hover{color:var(--paper)}
 .pics h3{margin:14px 0 6px}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,48px)}
 .why h3{margin-bottom:.5em}
+@media(min-width:901px){.why.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(28px,6vw,104px)}}
 @media(max-width:900px){.why{grid-template-columns:minmax(0,1fr)}.pics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pics{grid-template-columns:minmax(0,1fr)}}
 @media print{.cv .top,.cvbar{display:none}.cv{background:#fff}.sheet{padding:0;margin:0;font-size:10pt}}

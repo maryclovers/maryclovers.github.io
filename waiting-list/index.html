@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is still waiting in Hull? | Clovers Akitoye</title>
+<meta name="description" content="A year of real NHS waiting list numbers for Hull's hospitals, by department, on one page.">
+<meta name="theme-color" content="#e3ebe4">
+<style>
+@font-face{font-family:Besley;src:url(besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Atkinson;src:url(atkinson-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#12302a;--soft:#4b645c;--paper:#e3ebe4;--card:#f7faf7;--line:#b9cbc2;--mid:#6f8f84;--yellow:#ffcb05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 Atkinson,system-ui,sans-serif}
+main{max-width:76rem;margin:0 auto;padding:clamp(1.5rem,4vw,3.5rem) clamp(1.1rem,4vw,3rem) 4rem}
+h1{font:500 clamp(2rem,4.6vw,3.5rem)/1.05 Besley,Georgia,serif;margin:0 0 1rem;max-width:18ch;text-wrap:balance}
+h2{font:500 1.45rem/1.2 Besley,Georgia,serif;margin:0 0 .35rem}
+p{margin:0 0 .8rem;max-width:62ch}
+.lead{font-size:1.2rem}
+.soft{color:var(--soft)}
+mark{background:var(--yellow);color:inherit;padding:0 .15em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.4rem 2.5rem;margin:2rem 0 2.75rem;padding:1.4rem 0;border-block:1.5px solid var(--ink)}
+.facts b{display:block;font:500 2.3rem/1.1 Besley,Georgia,serif;font-variant-numeric:tabular-nums}
+.two{display:grid;gap:2.75rem 3.5rem}
+@media(max-width:61.9rem){.stay{order:-1}}
+@media(min-width:62rem){.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.stay{position:sticky;top:1.5rem}}
+.pick{display:flex;flex-wrap:wrap;gap:.5rem;margin:.9rem 0 1rem}
+.pick button{font:inherit;min-height:2.75rem;padding:.3rem 1rem;border:1.5px solid var(--ink);border-radius:.35rem;background:none;color:inherit;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.rows{list-style:none;margin:0;padding:0}
+.rows button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.1rem .9rem;width:100%;padding:.55rem .6rem;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.rows button:hover{background:var(--card)}
+.rows button[aria-pressed=true]{background:var(--card);box-shadow:inset 4px 0 var(--ink)}
+.rows .n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rows .n i{font-style:normal;display:inline-block;min-width:4.4em}
+.bar{grid-column:1/-1;height:.6rem;position:relative;margin-top:.25rem}
+.bar span{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:0 4px 4px 0}
+.bar em{position:absolute;top:-.2rem;bottom:-.2rem;width:3px;background:var(--yellow);outline:1px solid var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;font-size:.98rem;margin:0 0 .4rem}
+.key span{display:inline-flex;align-items:center;gap:.45rem}
+.key i{width:1.4rem;height:.6rem;background:var(--ink);border-radius:0 3px 3px 0}
+.key i.tick{width:3px;height:1rem;background:var(--yellow);outline:1px solid var(--ink);border-radius:0}
+svg{display:block;width:100%;height:auto;overflow:visible;font:400 15px Atkinson,system-ui,sans-serif}
+svg text{fill:var(--ink)}
+section{margin-top:3.25rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:1rem}
+th,td{text-align:right;padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+summary{cursor:pointer;min-height:2.75rem;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.2em}
+a{color:inherit;text-underline-offset:.2em}
+#tip{min-height:1.6em;margin:.3rem 0 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Who is still waiting in Hull?</h1>
+  <p class="lead" id="answer"></p>
+  <div class="facts" id="facts"></div>
+
+  <div class="two">
+    <div>
+      <h2 id="listname">Waiting more than 18 weeks</h2>
+      <p class="soft">Tap a department to see its year.</p>
+      <div class="pick" role="group" aria-label="Put the departments in order">
+        <button data-order="most" aria-pressed="true">Most waiting</button>
+        <button data-order="worse" aria-pressed="false">Got worse</button>
+        <button data-order="better" aria-pressed="false">Got better</button>
+      </div>
+      <p class="key"><span><i></i>October 2026</span><span><i class="tick"></i>October 2025</span></p>
+      <ul class="rows" id="rows"></ul>
+    </div>
+    <div class="stay">
+      <h2 id="chartname"></h2>
+      <p id="chartsay"></p>
+      <div id="chart"></div>
+      <p id="tip" class="soft" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section>
+    <h2>What I would tell the manager</h2>
+    <p>Start with <mark>Gynaecology and Neurology</mark>. The whole list has 4,435 more long waits than a year ago, and those two went up by 2,884 between them. Then Plastic Surgery, because about 1 in 6 of its waits is already past a year, and those are the ones I would want a name and a date for this week.</p>
+    <p>Other medical went up by 1,319 as well, but that is lots of small services put under one name, so I would ask what is in it before blaming anybody.</p>
+    <p>And go and speak to Dermatology and Oral Surgery. They each took more than 1,100 long waits off their lists in the same year, in the same hospitals. I cannot see from these numbers how they did it. It could be more clinics, or it could be patients moved to another hospital, so somebody has to ask.</p>
+  </section>
+
+  <section>
+    <h2>Before you quote any of this</h2>
+    <p>This counts waits and not people. If you are waiting for your knee and your eyes, you are in here twice.</p>
+    <p>The clock starts when the hospital gets the referral and stops when treatment starts, or when everybody agrees none is needed. Being seen in clinic does not always stop it.</p>
+    <p>The numbers can move after they come out, because hospitals send corrections. December 2025 and March 2026 were both changed in July, and I used the changed files.</p>
+    <details><summary>See every number in a table</summary><div class="scroll"><table id="table"></table></div></details>
+    <p style="margin-top:1rem">The numbers are for Hull University Teaching Hospitals, from <a href="https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/">NHS England</a> under the Open Government Licence. I am not part of the NHS and this is not an NHS page. <a href="https://github.com/maryclovers/nhs-waiting-list">The code is here</a>.</p>
+    <p>Built by <a href="https://maryclovers.github.io/projects/">Clovers Akitoye</a>.</p>
+  </section>
+</main>
+<script src="data/page.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

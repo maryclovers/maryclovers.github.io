@@ -33,16 +33,17 @@
 <section class="wrap" style="padding-block:clamp(28px,5vw,72px) 0">
   <h1 style="font-size:clamp(2.4rem,5.5vw,4.6rem);line-height:1.02;max-width:17ch">Somebody has a problem at work, so I built something for it</h1>
   <p class="lead" style="font-size:clamp(1.15rem,1.5vw,1.35rem);margin-top:1.4em;max-width:52ch">Each of these starts with a person who needs an answer. A trial manager with a meeting at 10, a carer's office at 6 in the morning, a school with an angry parent on the phone.</p>
-  <p><span class="y">Yellow is where it fell short.</span> Three of them you can try right now.</p>
+  <p><span class="y">Yellow is where it fell short.</span> Four of them you can try right now.</p>
 </section>
 
 <div class="wrap">
   <section class="study" id="try">
     <h2>Try one</h2>
-    <div class="why">
+    <div class="why four">
       <div><h3>Is this delivery what we ordered?</h3><p>It reads a photo of a delivery note, compares it with the order and asks a person before anything goes on a shelf. It stopped all 41 mistakes on 50 notes it had never seen. <span class="y">It also asked about 44 things that were fine.</span></p><p><a href="https://delivery-checker-one.vercel.app">Pick a delivery note</a><br><a href="https://github.com/maryclovers/delivery-checker">Code for the delivery checker</a></p></div>
       <div><h3>The evening diary for a trial</h3><p>A patient fills this in at home every night. My first version waited until the end of the form to say ring 999, and a test caught it. There are 60 checks, and every one points back to something the diary has to do. The trial is made up.</p><p><a href="../patient-diary/?evening">Fill in tonight's diary</a><br><a href="https://github.com/maryclovers/patient-diary">Code, test sheet and bug log</a></p></div>
       <div><h3>Will this trial finish on time?</h3><p>No, and it has under a 1% chance. The dashboard runs the rest of the trial 4,000 times and shows the best and worst case, then uses 174 real trials to suggest where to open next.</p><p><a href="../trial-recruitment/">Move the slider yourself</a><br><a href="https://github.com/maryclovers/trial-recruitment-dashboard">Code for the dashboard</a></p></div>
+      <div><h3>Who is still waiting in Hull?</h3><p>A year of real NHS waiting lists on one page. Hull has 39,791 waits past 18 weeks and it is not getting better, while England is. My totals were wrong the first time, and now all 975 match the published ones.</p><p><a href="../waiting-list/">See which department is worst</a><br><a href="https://github.com/maryclovers/nhs-waiting-list">Code for the dashboard</a></p></div>
     </div>
   </section>
 
@@ -69,6 +70,7 @@
     <h2 style="margin-bottom:1.1em">The jobs nobody sees</h2>
     <div class="mix">
       <article><h3>Which carer did not turn up last night?</h3><p>A file of visits lands every night and by morning somebody needs to know who got missed. This loads it, checks it against the rota and puts the missed visits at the top. You can run it twice and nothing doubles.</p><p><a href="https://github.com/maryclovers/care-visit-pipeline">Code for the pipeline</a></p></article>
+      <article><h3>Someone's smartcard is locked again</h3><p>An IT desk types the same answers all day, so this finds the right guide, writes the reply and waits for a person to say yes. On 20 new problems it never picked a wrong guide. <span class="y">It also gave up on 6 it should have known.</span></p><p><a href="https://github.com/maryclovers/it-problem-helper">Code for the IT helper</a></p></article>
       <article><h3>A parent wants to see the file</h3><p>10 requests to a made-up school, each one answered in time, with the rule I used and the letter I would send. The hardest one is saying no to a mum without telling her that her daughter said no.</p><p><a href="https://github.com/maryclovers/school-information-requests">Read the 10 requests</a></p></article>
       <article><h3>Two pages for a minister</h3><p>Should NHS hospitals let AI write up doctors' notes? I say yes, with conditions. I also went to find out where the famous £658 million comes from, and it is one A&amp;E department.</p><p><a href="https://github.com/maryclovers/ai-scribe-briefing/blob/main/briefing.pdf">Read the briefing</a></p></article>
     </div>
@@ -83,7 +85,7 @@
     <li><a href="../cv/">Read my CV</a></li>
     <li><a href="https://github.com/maryclovers">GitHub</a></li>
   </ul>
-  <p class="src">The school, the store, the care company and some of the trial paperwork are made up and say so. The trial data, the hospital data and the public register are real and public, with names already removed.</p>
+  <p class="src">The school, the store, the care company, the IT desk and some of the trial paperwork are made up and say so. The trial data, the hospital data, the waiting lists and the public register are real and public, with names already removed.</p>
   <p class="end">Clovers Akitoye, Hull. Updated December 2026.</p>
 </section>
 </main>
