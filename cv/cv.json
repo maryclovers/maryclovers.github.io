@@ -98,6 +98,10 @@
           "text": "Python, PyTorch, scikit-learn, TensorFlow/Keras, Git and GitHub, Jupyter, Google Colab, Slurm on HPC (NVIDIA A100), Next.js, TypeScript, Supabase, Vercel"
         },
         {
+          "label": "Data and deployment (AI-assisted development)",
+          "text": "SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, Playwright, OCR"
+        },
+        {
           "label": "AI governance and regulated work",
           "text": "GxP, AI risk assessment, MHRA software as a medical device, UK GDPR, pharmacovigilance"
         }
