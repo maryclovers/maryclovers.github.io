@@ -49,7 +49,7 @@
           "bullets": [
             "Built 12 projects with AI-assisted development and published what each one found and where it fell short.",
             "Delivery note checker, live at delivery-checker-one.vercel.app. It compares a photo of the note with the order and a person approves the stock. Stopped all 41 hidden mistakes on 50 new made-up notes.",
-            "Read-only MCP connector that lets Claude answer questions from a trial database. All 10 test answers matched a separate check.",
+            "Read-only MCP connector that lets an AI assistant answer questions from a trial database. All 10 test answers matched a separate check.",
             "Fine-tuned a small medical language model (SapBERT) with LoRA on a CPU to sort side effects into 12 body systems. It got 400 of 416 unseen notes right, level with a large general model at 394.",
             "Sepsis early warning trained at one hospital and tested at another. At the same number of false alarms it warned about 43 in every 100 sepsis patients, against 36 for NEWS2.",
             "Readmission study of 69,962 patients with diabetes. Wrote the plan first, balanced the groups with propensity weighting and found no clear difference.",
