@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evening diary, a made-up trial | Clovers Akitoye</title>
+<meta name="description" content="A symptom diary for a made-up skin patch trial, built and tested the way a trial team would.">
+<style>
+@font-face{font-family:Besley;src:url(besley.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Atkinson;src:url(atkinson-next.woff2) format("woff2");font-weight:200 800}
+:root{--ink:#12302a;--paper:#e3ebe4;--card:#f7faf7;--line:#9db5ab;--yellow:#ffcb05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.5 Atkinson,system-ui,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1{font:500 1.9rem/1.15 Besley,Georgia,serif;margin:.2em 0 .5em}
+h2{font:500 1.35rem/1.25 Besley,Georgia,serif;margin:0 0 .6rem}
+.practice{background:var(--ink);color:var(--paper);padding:.6rem 1.25rem;text-align:center}
+fieldset,.box{border:0;margin:0 0 1.75rem;padding:0;min-width:0}
+legend{font:500 1.35rem/1.25 Besley,Georgia,serif;padding:0;margin-bottom:.3rem}
+.hint{margin:0 0 .7rem}
+.scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.9rem,1fr));gap:.45rem}
+.scale label,.choice label{position:relative;display:flex;align-items:center;justify-content:center;min-height:3.1rem;background:var(--card);border:1.5px solid var(--line);border-radius:.4rem;cursor:pointer;text-align:center;padding:.4rem .6rem}
+.scale input,.choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+label:has(input:checked){background:var(--ink);color:var(--paper);border-color:var(--ink)}
+label:has(input:focus-visible),button:focus-visible,textarea:focus-visible,input[type=time]:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.choice{display:grid;gap:.5rem}
+textarea,input[type=time]{width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:.4rem;padding:.7rem;min-height:3.1rem}
+button{font:inherit;width:100%;min-height:3.3rem;border-radius:.4rem;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;margin-top:.6rem;padding:.5rem 1rem}
+button.plain{background:transparent;color:var(--ink)}
+.problem{background:var(--yellow);color:#12302a;padding:.7rem .9rem;margin:.6rem 0 0;border-radius:.4rem}
+.urgent{border:3px solid var(--ink);background:var(--yellow);padding:1rem;border-radius:.4rem;margin:0 0 1.5rem}
+dl{margin:0 0 1.5rem}dt{margin-top:.8rem}dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<p class="practice" style="margin:0">Practice diary. The trial is made up and nothing you type leaves this phone.</p>
+<main id="main" aria-live="off"></main>
+<script src="diary.js"></script>
+</body>
+</html>

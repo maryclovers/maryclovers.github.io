@@ -22,6 +22,7 @@
   <a href="../">Clovers Akitoye</a>
   <nav aria-label="Main">
     <a href="../#work">Work</a>
+    <a href="../projects/">Projects</a>
     <a href="../#background">Background</a>
     <a href="./" aria-current="page">CV</a>
     <a href="../#contact">Contact</a>
