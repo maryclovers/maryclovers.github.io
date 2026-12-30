@@ -40,14 +40,14 @@
           "where": "Personal project, 2026",
           "bullets": [
             "Designed and built a hosted web app with its own database and a scheduled AI agent that runs every morning and writes its results back for review.",
-            "Built it solo with AI-assisted development, and built a second version for a friend."
+            "Built it, then built a second version for a friend."
           ]
         },
         {
           "title": "Tested tools for health and trial teams",
           "where": "maryclovers.github.io/projects, 2026",
           "bullets": [
-            "Built 12 projects with AI-assisted development and published what each one found and where it fell short.",
+            "Built 12 projects and published what each one found and where it fell short.",
             "Delivery note checker, live at delivery-checker-one.vercel.app. It compares a photo of the note with the order and a person approves the stock. Stopped all 41 hidden mistakes on 50 new made-up notes.",
             "Read-only MCP connector that lets an AI assistant answer questions from a trial database. All 10 test answers matched a separate check.",
             "Fine-tuned a small medical language model (SapBERT) with LoRA on a CPU to sort side effects into 12 body systems. It got 400 of 416 unseen notes right, level with a large general model at 394.",
@@ -60,7 +60,7 @@
           "title": "Clinical trial data checks",
           "where": "maryclovers.github.io/trial-data-checks, 2026",
           "bullets": [
-            "Built 15 checks with AI-assisted development that find likely errors in clinical trial records and write the query for the hospital.",
+            "Built 15 checks that find likely errors in clinical trial records and write the query for the hospital.",
             "Tested them by hiding 1,300 mistakes in a public trial dataset. On 8 hospitals kept out of tuning, they found 1,099, against 697 for a standard set of data entry checks."
           ]
         },
@@ -87,7 +87,7 @@
       "lines": [
         {
           "label": "LLMs and agents",
-          "text": "retrieval-augmented generation (RAG), AI agents, prompt engineering and versioning, document extraction with source traceability, LoRA fine-tuning, Hugging Face Transformers, AI-assisted development"
+          "text": "retrieval-augmented generation (RAG), AI agents, prompt engineering and versioning, document extraction with source traceability, LoRA fine-tuning, Hugging Face Transformers"
         },
         {
           "label": "Evaluation and testing",
@@ -98,7 +98,7 @@
           "text": "Python, PyTorch, scikit-learn, TensorFlow/Keras, Git and GitHub, Jupyter, Google Colab, Slurm on HPC (NVIDIA A100), Next.js, TypeScript, Supabase, Vercel"
         },
         {
-          "label": "Data and deployment (AI-assisted development)",
+          "label": "Tools used in my projects",
           "text": "SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, Playwright, OCR"
         },
         {
