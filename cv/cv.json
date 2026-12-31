@@ -47,8 +47,9 @@
           "title": "Tested tools for health and trial teams",
           "where": "maryclovers.github.io/projects, 2026",
           "bullets": [
-            "Built 23 projects and published what each one found and where it fell short.",
+            "Built 24 projects and published what each one found and where it fell short.",
             "Retrieval system for UK medicines rules, live at ask-the-medicines-rules.vercel.app. Embeddings, keyword search and a reranker over 110 MHRA pages put the right passage in the top 3 for 35 of 45 test questions, against 21 for keyword search alone.",
+            "LangGraph agent that finds which UK or US medicines rules apply to a factory problem, drafts a checklist with the exact words and waits for a person to approve it. It found 64% of the rules it should, against 19% for keyword search. The write-up covers why under half of its lines held up.",
             "Attacked an AI assistant with 60 tricks, including prompt injection. 11 worked, 3 still do after the guardrails, and the write-up says which ones.",
             "Delivery note checker, live at delivery-checker-one.vercel.app. It compares a photo of the note with the order and a person approves the stock. Stopped all 41 hidden mistakes on 50 new made-up notes.",
             "Read-only MCP connector that lets an AI assistant answer questions from a trial database. All 10 test answers matched a separate check.",
@@ -105,7 +106,7 @@
         },
         {
           "label": "Tools used in my projects",
-          "text": "embeddings, vector search and reranking, FHIR, SNOMED CT, SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, n8n, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, R, ggplot2, Shiny, Excel, Playwright, OCR"
+          "text": "LangGraph, embeddings, vector search and reranking, FHIR, SNOMED CT, SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, n8n, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, R, ggplot2, Shiny, Excel, Playwright, OCR"
         },
         {
           "label": "AI governance and regulated work",
