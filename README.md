@@ -15,6 +15,10 @@ Plain HTML, one stylesheet and one JavaScript file. No framework and no build st
 - `projects/` lists the things I built for real jobs, each with what it got wrong
 - `patient-diary/` is a copy, in this site's look, of the evening diary from [its own repository](https://github.com/maryclovers/patient-diary)
 - `trial-recruitment/` is a copy of the [recruitment dashboard](https://github.com/maryclovers/trial-recruitment-dashboard). It is a Streamlit app that runs inside the browser, so there is no server behind it
+- `waiting-list/` is the NHS waiting list dashboard for Hull
+- `quality-tracker/`, `break-my-ai/`, `notes-to-records/` and `trial-entry/` are the pages you can try, copied from their own repositories. If one changes there, copy it here again
+- `trial-report/` is a results section an AI wrote. Tap a number to see where it came from. It is made from `examples/` in the trial-report-writer repository
+- `tell.js` runs the two small question tiles on the home page
 - `cv/` is my CV as a web page, so it reads properly on a phone
 - `style.css` holds the whole look, including the one rule that matters. Yellow only marks where a project fell short
 - `site.js` draws every figure in code. The numbers sit next to the drawing that uses them, with the name of the repository they came from

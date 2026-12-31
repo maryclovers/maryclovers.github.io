@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blank scans scored in the same range as real ones | Clovers Akitoye</title>
+<title>Chest CT Report Generation | Clovers Akitoye</title>
 <meta name="description" content="MSc dissertation on chest CT report generation. A model trained on blank input scored in the same range as models given real scans. Controls, results, limitations and next steps.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Blank scans scored in the same range as real ones">
@@ -15,108 +15,48 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="paper">
+<body>
 <header class="wrap top float">
-  <a href="./">Clovers Akitoye</a>
+  <a href="index.html">Clovers Akitoye</a>
   <nav aria-label="Main">
-    <a href="./#work">Work</a>
-    <a href="./projects/">Projects</a>
-    <a href="./#background">Background</a>
-    <a class="pill" href="cv/">CV</a>
-    <a href="./#contact">Contact</a>
+    <a href="index.html#work">Work</a>
+    <a href="projects/index.html">Projects</a>
+    <a href="index.html#background">Background</a>
+    <a class="pill" href="cv/index.html">CV</a>
+    <a href="index.html#contact">Contact</a>
   </nav>
 </header>
-<main class="art">
-<h1>Blank scans scored in the same range as real ones</h1>
-<p class="lede">I built a model that writes structured chest CT reports, then tested whether it was reading the scan. A version trained on blank input scored between 0.09 and 0.12 on BLEU-4, and so did every version given real scans. The reports were fluent and well structured, and they did not describe the scan in front of the model.</p>
-<p>For a hospital, this means a high word-overlap score says nothing on its own about whether a tool reads the image. A blank-input control costs 1 extra training run, so any evaluation of an AI reporting tool can afford one.</p>
-<figure><div class="dots" id="bleu"></div><figcaption>Mean test BLEU-4 with one standard deviation either side, 3 seeds, 409 test studies. Yellow is blank input.</figcaption></figure>
-<p>Two more checks agreed. Given another patient's scan, the model kept 89.3% of its score. On clinical findings, the best real-scan model reached an F1 of 0.27, below the 0.36 from a fixed list of common findings.</p>
-
-<h2>The question</h2>
-<p>Does a frozen image encoder carry enough lung information to generate structured chest CT reports at the scale 1 graphics processing unit (GPU) can train, and how much of the score comes from the scan itself?</p>
-
-<h2>Data</h2>
-<p>I used RadGenome-ChestCT, which links 665,218 report sentences to the anatomical region they describe across 25,692 chest CT volumes. I kept sentences from 9 lung regions and built a cohort of 1,341 volumes, after excluding 8 whose lung mask held fewer than 1,000 voxels. The dataset has no test partition, so I split the released validation partition by patient, and the code checks that no patient appears in 2 splits.</p>
-<div class="tbl"><table><thead><tr><th>Split</th><th>Volumes</th><th>Source</th></tr></thead><tbody>
-<tr><td>Train</td><td>789</td><td>439 from the released validation partition, 350 from the training partition</td></tr>
-<tr><td>Development</td><td>143</td><td>Released validation partition (123 patients)</td></tr>
-<tr><td>Test</td><td>409</td><td>Released validation partition (326 patients)</td></tr>
-</tbody></table></div>
-<p>Each study became 1 target report with 9 section headings in a fixed order, such as <code>[LEFT UPPER LOBE]</code>.</p>
-
-<h2>What I built</h2>
-<figure class="wide">
-<ol class="pipe">
-<li><strong>Clean the scan</strong>Resample, window to lung density, mask everything else.</li>
-<li><strong>Encode it</strong>One of three frozen image encoders turns the scan into features.</li>
-<li class="swap"><strong>Store the features</strong>Every model reads from this store.<span class="swapin">The controls swap in blank features or another patient's features here.</span></li>
-<li><strong>Bridge</strong>32 learned queries turn image features into something a language model can read.</li>
-<li><strong>Write the report</strong>BioGPT-Large with LoRA adapters writes 9 lung sections.</li>
-</ol>
-<figcaption style="margin-top:22px">The pipeline. Only the stored features change between a real run and a control, so everything after them stays the same.</figcaption></figure>
-<ol>
-<li><strong>Preprocessing.</strong> Resampled each volume to 1.5 x 1.5 x 2.0 mm, windowed it to the lung range (-1000 to 400 HU) and masked everything outside the lungs. The dataset's masks carried position information that disagreed with the scans and silently produced all-zero volumes, so I fixed that by placing each mask directly on the image grid.</li>
-<li><strong>Frozen encoder.</strong> 3 encoders, swapped in turn: ResNet-34 and VGG-16 (2D, ImageNet weights, averaged over lung slices) and Med3D (a 3D ResNet-34 pretrained on medical scans). Each ran over the data once and its features were cached, so every model trained on identical inputs.</li>
-<li><strong>Q-Former bridge.</strong> A cross-attention bridge in the style of BLIP-2: 32 learned queries, 4 layers, about 17.9 million parameters.</li>
-<li><strong>Language model.</strong> BioGPT-Large (1.5 billion parameters), frozen, with low-rank adaptation (LoRA) adapters at rank 8 on the attention query and value projections.</li>
-</ol>
-<p>Only the bridge and the LoRA adapters were trained: 20.4 million of 1,592 million parameters. I trained 23 models on a 40 GB slice of an NVIDIA A100 on the University of Hull HPC cluster, and decoded every report at 1 shared length, because separate lengths reordered the BLEU scores through the length penalty alone.</p>
-
-<h2>Controls</h2>
-<ul>
-<li><strong>Blank input.</strong> Every volume replaced with zeros and the model trained that way from the start. This measures what the language model scores from report language alone.</li>
-<li><strong>Shuffled scan.</strong> Each study given another patient's features. I fixed the reading rule before seeing the result: keeping more than 85% of the matched score means report language carries it.</li>
-<li><strong>3 seeds.</strong> Every real-scan and blank-input model trained 3 times, to measure run-to-run movement.</li>
-<li><strong>Paired bootstrap.</strong> 500 resamples of the 409 test studies. I claim a difference only when the 95% interval excludes zero and the sign holds at all 3 seeds.</li>
-<li><strong>Pooling check.</strong> 2 pooling methods that keep small, focal activations, judged against a margin fixed before either ran.</li>
-<li><strong>Prevalence baselines.</strong> Fixed finding lists fitted on the training reports, which ignore the scan completely.</li>
-</ul>
-
-<h2>Results</h2>
-<div class="tbl"><table><caption>Test BLEU-4, mean and standard deviation across 3 seeds, shared decoding length. Bootstrap at seed 42.</caption><thead><tr><th>Encoder</th><th>Real scan</th><th>Blank input</th><th>Real minus blank, bootstrap 95% interval</th></tr></thead><tbody>
-<tr><td>ResNet-34 (2D)</td><td>0.1245 (0.0210)</td><td>0.1147 (0.0283)</td><td>+0.0049 (-0.0031 to +0.0124). Not separated</td></tr>
-<tr><td>VGG-16 (2D)</td><td>0.1211 (0.0128)</td><td>0.0909 (0.0055)</td><td>+0.0130 (+0.0056 to +0.0204). Separated</td></tr>
-<tr><td>Med3D (3D)</td><td>0.0936 (0.0109)</td><td>0.1047 (0.0319)</td><td>Below its own blank model on the seed mean</td></tr>
-</tbody></table></div>
-<p>The shuffled-scan model kept 89.3% of the matched BLEU-4 (0.1131 against 0.1267), above the 85% line I set in advance. VGG-16 was the only encoder to beat its blank model by more than 2 seed standard deviations, and that margin did not carry into clinical content.</p>
-<figure><div class="dots" id="f1"></div><figcaption>Finding F1 over 14 finding categories, test set. The two yellow scores never saw a scan, and they beat every model that did.</figcaption></figure>
-<p>Every model trained (development cross-entropy 0.704 to 0.730), yet 8 of the 14 finding categories, including pleural effusion, emphysema and pneumothorax, were never produced by any real-scan model. Only 1.5% to 3.4% of generated reports were unique, against 99.5% of the reference reports.</p>
-<figure class="wide">
-<div class="stacks">
-<div><svg id="written" role="img" aria-label="100 small reports, almost all different from each other"></svg><p class="count">Reference reports, 99.5% unique</p></div>
-<div><svg id="generated" role="img" aria-label="100 small reports, 97 of them identical"></svg><p class="count">Reports from my most varied model, 3.4% unique</p></div>
+<main>
+<section class="wrap mid head">
+  <h1>Chest CT Report Generation</h1>
+<p class="hook">Blank scans scored in the same range as real ones.</p>
+  <p class="lead">My model wrote chest CT reports. Then I took the scans away.</p>
+  <figure class="big">
+    <div class="seg" id="fed" role="group" aria-label="What the model was given" style="--n:2"><button type="button" aria-pressed="true">Real scan</button><button type="button" aria-pressed="false">Blank</button></div>
+    <div class="race" id="race"></div>
+    <figcaption>BLEU-4 on 409 test studies, mean of 3 seeds.</figcaption>
+  </figure>
+</section>
+<div class="wrap">
+  <div class="grid">
+    <section class="tile wide">
+      <h2>100 reports.<br>Spot the difference.</h2>
+      <div class="seg" id="who" role="group" aria-label="Who wrote them" style="--n:2"><button type="button" aria-pressed="true">Doctors</button><button type="button" aria-pressed="false">My model</button></div>
+      <svg id="pile" role="img" aria-label="One hundred small reports. Written by doctors, nearly all are different. Written by the model, nearly all are the same."></svg>
+      <p class="say" id="pileSay" aria-live="polite">99.5% are one of a kind.</p>
+    </section>
+  </div>
+  <p class="mid pair"><a class="press" href="dissertation-full.html">Read it in full</a><a class="go" href="https://github.com/maryclovers/chest-ct-report-generation">Code</a></p>
 </div>
-<figcaption>A drawing of 100 reports from each side. Yellow marks a repeated report.</figcaption></figure>
-
-<h2>What it shows</h2>
-<p>With these frozen encoders at this scale, the overlap scores came from the language model reproducing a formulaic reporting style, and the scan added little or nothing. Changing the pooling step did not recover the signal, so the evidence places the loss at the frozen encoder, before the bridge and the language model.</p>
-
-<h2>Limitations</h2>
-<ul>
-<li>The encoders were frozen and never adapted to lung disease, and 2 of the 3 were pretrained on everyday photographs. The Med3D result describes this configuration only and says nothing about 3D encoding in general.</li>
-<li>I trained on 789 studies, about 5% of the 15,127 filtered training volumes, because of the 40 GB memory budget. All results come from 1 cohort.</li>
-<li>Development and test both came from the released validation partition. A patient-level split reduces that risk without removing it.</li>
-<li>I measured variation with seeds and the paired bootstrap and did not cross-validate.</li>
-<li>The bridge and the adapters were held fixed across every model, so I did not measure whether either helped.</li>
-<li>The finding extractor matches words and ignores meaning, and no radiologist scored the outputs.</li>
-<li>The shuffled-scan control ran at 1 seed.</li>
-<li>My BLEU-4 cannot be ranked against published systems such as CT2Rep, because cohort, tokeniser, smoothing and decoding all differ.</li>
-</ul>
-
-<h2>Next step</h2>
-<p>An encoder trained or fine-tuned on lung pathology comes first, then the full pool of 15,127 studies, then pooling over anatomical region masks. Once the image carries signal, the same design can test the bridge and the adapters, and evaluation should move to a measure a radiologist would accept. The order follows the evidence: the controls placed the loss at the encoder, and nothing further down the pipeline can recover information the features never carried.</p>
-
-<h2 id="credit">Data and credit</h2>
-<ul>
-<li>RadGenome-ChestCT, Zhang et al. (2025), <a href="https://doi.org/10.1038/s41597-025-05922-9">Scientific Data</a>. Built on CT-RATE, Hamamci et al. (2026), <a href="https://doi.org/10.1038/s41551-025-01599-y">Nature Biomedical Engineering</a>.</li>
-<li>BioGPT, <a href="https://doi.org/10.1093/bib/bbac409">Luo et al. (2022)</a>. LoRA, <a href="https://openreview.net/forum?id=nZeVKeeFYf9">Hu et al. (2022)</a>. BLIP-2, <a href="https://proceedings.mlr.press/v202/li23q.html">Li et al. (2023)</a>. Med3D, <a href="https://doi.org/10.48550/arXiv.1904.00625">Chen, Ma and Zheng (2019)</a>. MONAI, <a href="https://doi.org/10.48550/arXiv.2211.02701">Cardoso et al. (2022)</a>.</li>
-<li>Lung region names from Muralidharan (2025), MSc dissertation, University of Hull.</li>
-<li>Compute: University of Hull Viper cluster. Supervised by Eva Sousa.</li>
-</ul>
-<p style="margin-top:2.4em"><a class="go" href="https://github.com/maryclovers/chest-ct-report-generation">Code for this study</a></p>
-<p><a class="go" href="./#work">Back to the other work</a></p>
-<p class="end">MSc dissertation, University of Hull, 2026. Clovers Akitoye, Hull.</p>
+<section class="wrap bye" id="contact">
+  <h2>Ask me how I tested it.</h2>
+  <a class="mail" href="mailto:cakitoye@gmail.com">cakitoye@gmail.com</a>
+  <ul class="links">
+    <li><a href="cv/index.html">CV</a></li>
+    <li><a href="https://www.linkedin.com/in/cloversakitoye">LinkedIn</a></li>
+    <li><a href="https://github.com/maryclovers">GitHub</a></li>
+  </ul>
+</section>
 </main>
 <script src="site.js"></script>
 </body>

@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clinical trial data checks | Clovers Akitoye</title>
+<title>Trial Data Error Finder | Clovers Akitoye</title>
 <meta name="description" content="Checks that find typing mistakes in clinical trial records and write the question to send back to the hospital. Tested on hidden mistakes with an answer key.">
 <meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://maryclovers.github.io/trial-data-checks/">
@@ -19,93 +19,46 @@
 <body>
 <a class="skip" href="#main">Skip to the page</a>
 <header class="wrap top float">
-  <a href="../">Clovers Akitoye</a>
+  <a href="../index.html">Clovers Akitoye</a>
   <nav aria-label="Main">
-    <a href="../#work">Work</a>
-    <a href="../projects/">Projects</a>
-    <a href="../#background">Background</a>
-    <a class="pill" href="../cv/">CV</a>
-    <a href="../#contact">Contact</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../projects/index.html">Projects</a>
+    <a href="../index.html#background">Background</a>
+    <a class="pill" href="../cv/index.html">CV</a>
+    <a href="../index.html#contact">Contact</a>
   </nav>
 </header>
 
 <main id="main">
-<section class="wrap open">
-  <div>
-    <h1>On paper, this patient lost 5 stone in a week</h1>
-    <p class="lead">Someone probably typed 98 lb for a patient who weighs about 172. It sits in a public clinical trial, and a standard check would accept it, because 98 lb is a normal weight.</p>
-    <p>I built checks that compare each reading with the same patient's other readings, then write the question to send back to the hospital.</p>
-    <ul class="links">
-      <li><a href="https://github.com/maryclovers/trial-data-checks">See the code</a></li>
-      <li><a href="https://github.com/maryclovers/trial-data-checks/blob/main/REVIEW.md">What my review found</a></li>
-      <li><a href="#results">Go to the results</a></li>
-    </ul>
-  </div>
-  <figure>
+<section class="wrap mid head">
+  <h1>Trial Data Error Finder</h1>
+<p class="hook">This patient lost 5 stone in a week.</p>
+  <p class="lead">Or somebody typed it wrong. Move it.</p>
+  <figure class="big">
     <svg id="weights" class="weights" role="img" aria-label="Weight at 11 visits. Ten are between 170 and 180 lb. The baseline visit is 98 lb."></svg>
-    <label class="slide">Type a different baseline weight
-      <input type="range" id="typed" min="80" max="260" step="1" value="98">
-    </label>
-    <p class="read" id="ask" aria-live="polite">At <b>98 lb</b> I ask the hospital to check the original reading.</p>
-    <figcaption>One patient in the public trial, 11 visits. The slider runs the same two rules as the code. I ask when a weight is more than 6% from every nearby visit, or more than 27% from the patient's usual.</figcaption>
+    <input type="range" id="typed" min="80" max="260" step="1" value="98" aria-label="Weight at the second visit, in pounds">
+    <p class="read" id="ask" aria-live="polite">98 lb. I ask the hospital.</p>
   </figure>
 </section>
-
-<section class="roche" aria-labelledby="job">
-  <div class="wrap">
-    <h2 id="job">A missed mistake spoils the results, and too many questions get ignored</h2>
-    <ol class="three" style="margin-top:clamp(28px,4vw,56px)">
-      <li>Hospitals type in thousands of readings. The checks look for the ones that cannot be right, or do not fit the patient.</li>
-      <li>Each one becomes a question. I set a budget of 3 questions per 100 patients for each measurement. It held on the hospitals I tuned on, and pulse and weight went over it on the others.</li>
-      <li>The hospital looks at the original record and answers. The checks never change the data.</li>
-    </ol>
-  </div>
-</section>
-
 <div class="wrap">
-  <section class="study" id="results">
-    <div class="two">
-      <div>
-        <h2>I hid 1,300 mistakes and the checks found 1,099</h2>
-        <p>Nobody knows every real mistake in a real trial, so I could not score the checks on it. I hid 13 kinds of mistake in a copy, kept the answer key, and counted what came back.</p>
-        <p>I tuned on 9 hospitals, wrote down my targets and tested on 8 others. All four targets were met. The standard checks a data entry system is set up with found 697.</p>
-        <p><span class="y">Yellow is the share I missed.</span> A blood pressure that is wrong by a few points looks normal, and only the original paper can settle it.</p>
-      </div>
-      <figure>
-        <div class="bars found" id="found" role="img" aria-label="Mistakes found out of 100 for each kind. Blood pressure numbers swapped 100, temperature missing its decimal point 100, reading left blank 100, end date missing 100, side effect ends in the wrong year 100, reading entered twice 100, weight in the wrong unit 98, visit in the wrong year 89, weight digits swapped 89, wrong dose 87, weight from another patient 82, blood pressure digits swapped 54, blood pressure last digit wrong 0."></div>
-        <figcaption>Mistakes found out of 100 for each kind, 10 rounds, 8 hospitals.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="study">
-    <h2>Three decisions I made</h2>
-    <div class="why" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-      <div><h3>I left 229 follow&#8209;ups alone</h3><p>A simple duplicate search flags 230 side effects. 229 of them share one reference number, because they are one event followed up at a later visit. The check asks about the other 1.</p></div>
-      <div><h3>I compared weight with the visits around it</h3><p>Weight moves slowly, so a typing slip shows up as a jump that is gone by the next visit. On the hospitals I tuned on, that raised swapped digits caught from 66% to 93%.</p></div>
-      <div><h3>I threw out my first comparison</h3><p>My first version beat a basic form by 53 points. When I reviewed it, the form was too easy to beat. Against a fair set of standard checks the lead is 31 points.</p></div>
-    </div>
-  </section>
-
-  <section class="study">
-    <h2>What it cannot do</h2>
-    <p class="after"><span class="y">I made the hidden mistakes myself,</span> in equal numbers, so the 85% depends on that mix. Real ones will include kinds I did not think of.</p>
-    <p>When a wrong weight repeats for several visits, the check can ask about the wrong visit.</p>
-    <p>On the trial as published, the checks raise 37 questions about 31 patients. Most could have an ordinary answer, and a blood pressure of 217 may be a real one.</p>
-    <p>This is one small trial. The dose rule would need rewriting for another.</p>
-    <p class="src">Data from the CDISC pilot study, a public example dataset from a trial of a skin patch for Alzheimer's disease, hosted by PHUSE. It was published for practice, so live data may be messier.</p>
-  </section>
+  <div class="grid">
+    <section class="tile wide" id="results">
+      <h2>I hid 1,300 mistakes. It found 1,099.</h2>
+      <p class="say">Standard checks found 697. <span class="y">Yellow is what I missed.</span></p>
+      <div class="bars found" id="found" role="img" aria-label="Mistakes found out of 100 for each kind. Blood pressure numbers swapped 100, temperature missing its decimal point 100, reading left blank 100, end date missing 100, side effect ends in the wrong year 100, reading entered twice 100, weight in the wrong unit 98, visit in the wrong year 89, weight digits swapped 89, wrong dose 87, weight from another patient 82, blood pressure digits swapped 54, blood pressure last digit wrong 0."></div>
+      <div class="pair"><a class="go" href="https://github.com/maryclovers/trial-data-checks">Code and limits</a><a class="go" href="https://github.com/maryclovers/trial-data-checks/blob/main/REVIEW.md">My review</a></div>
+    </section>
+  </div>
+  <p class="hint mid">Public practice data from the CDISC pilot study, hosted by PHUSE.</p>
 </div>
-
-<section class="wrap bye" style="padding-top:0">
-  <p style="font-size:1.35rem;line-height:1.45;margin:0;max-width:44ch">Happy to walk you through any check in it.</p>
+<section class="wrap bye" id="contact">
+  <h2>Ask me about any check in it.</h2>
   <a class="mail" href="mailto:cakitoye@gmail.com">cakitoye@gmail.com</a>
   <ul class="links">
-    <li><a href="../">My other work</a></li>
-    <li><a href="../cv/">Read my CV</a></li>
-    <li><a href="https://github.com/maryclovers/trial-data-checks">Code for the trial checks</a></li>
+    <li><a href="../cv/index.html">CV</a></li>
+    <li><a href="https://www.linkedin.com/in/cloversakitoye">LinkedIn</a></li>
+    <li><a href="https://github.com/maryclovers">GitHub</a></li>
   </ul>
-  <p class="end">Clovers Akitoye, Hull. Updated December 2026.</p>
 </section>
 </main>
 <script src="../site.js"></script>

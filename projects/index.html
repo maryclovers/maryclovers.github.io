@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -19,73 +19,68 @@
 <body>
 <a class="skip" href="#main">Skip to the projects</a>
 <header class="wrap top float">
-  <a href="../">Clovers Akitoye</a>
+  <a href="../index.html">Clovers Akitoye</a>
   <nav aria-label="Main">
-    <a href="../#work">Work</a>
-    <a href="./" aria-current="page">Projects</a>
-    <a class="pill" href="../cv/">CV</a>
-    <a href="../#contact">Contact</a>
+    <a href="../index.html#work">Work</a>
+    <a href="index.html" aria-current="page">Projects</a>
+    <a href="../index.html#background">Background</a>
+    <a class="pill" href="../cv/index.html">CV</a>
+    <a href="../index.html#contact">Contact</a>
   </nav>
 </header>
 
 <main id="main">
-<section class="wrap" style="padding-block:clamp(28px,5vw,72px) 0">
-  <h1 style="max-width:15ch">Somebody has a problem at work, so I built something for it</h1>
-  <p class="lead" style="max-width:52ch">Each of these starts with a person who needs an answer. A trial manager with a meeting at 10, a carer's office at 6 in the morning, a school with an angry parent on the phone.</p>
-  <p><span class="y">Yellow is where it fell short.</span> Four of them you can try right now.</p>
+<section class="wrap mid head">
+  <h1>33 projects.</h1>
+  <p class="lead"><span class="y">Yellow is where it fell short.</span></p>
+  <div class="seg" id="pick" role="group" aria-label="Show" style="--n:5"><button type="button" aria-pressed="true">All</button><button type="button" aria-pressed="false">Try</button><button type="button" aria-pressed="false">Trials</button><button type="button" aria-pressed="false">Patients</button><button type="button" aria-pressed="false">Work</button></div>
 </section>
-
 <div class="wrap">
-  <section class="study" id="try">
-    <h2>Try one</h2>
-    <div class="why four">
-      <div><h3>Is this delivery what we ordered?</h3><p>It reads a photo of a delivery note, compares it with the order and asks a person before anything goes on a shelf. It stopped all 41 mistakes on 50 notes it had never seen. <span class="y">It also asked about 44 things that were fine.</span></p><p><a class="go" href="https://delivery-checker-one.vercel.app">Pick a delivery note</a><br><a class="go" href="https://github.com/maryclovers/delivery-checker">Code for the delivery checker</a></p></div>
-      <div><h3>The evening diary for a trial</h3><p>A patient fills this in at home every night. My first version waited until the end of the form to say ring 999, and a test caught it. There are 60 checks, and every one points back to something the diary has to do. The trial is made up.</p><p><a class="go" href="../patient-diary/?evening">Fill in tonight's diary</a><br><a class="go" href="https://github.com/maryclovers/patient-diary">Code, test sheet and bug log</a></p></div>
-      <div><h3>Will this trial finish on time?</h3><p>No, and it has under a 1% chance. The dashboard runs the rest of the trial 4,000 times and shows the best and worst case, then uses 174 real trials to suggest where to open next.</p><p><a class="go" href="../trial-recruitment/">Move the slider yourself</a><br><a class="go" href="https://github.com/maryclovers/trial-recruitment-dashboard">Code for the dashboard</a></p></div>
-      <div><h3>Who is still waiting in Hull?</h3><p>A year of real NHS waiting lists on one page. Hull has 39,791 waits past 18 weeks and it is not getting better, while England is. My totals were wrong the first time, and now all 975 match the published ones.</p><p><a class="go" href="../waiting-list/">See which department is worst</a><br><a class="go" href="https://github.com/maryclovers/nhs-waiting-list">Code for the dashboard</a></p></div>
-    </div>
-  </section>
-
-  <section class="study" id="trials">
-    <h2 style="margin-bottom:1.1em">Clinical trials</h2>
-    <div class="mix">
-      <article><h3>Finding the typing mistakes</h3><p>I hid 1,300 mistakes in a public trial and kept the answer key. My checks found 1,099. Standard checks found 697.</p><p><a class="go" href="../trial-data-checks/">Try it on one patient's weight</a></p></article>
-      <article><h3>The same checks in SQL found one more</h3><p>I rewrote them as database queries and they agreed with the Python on every question. Then a new query found one patient with the same visit entered twice. <span class="y">My Python checks had never looked for that.</span></p><p><a class="go" href="https://github.com/maryclovers/trial-checks-sql">Code for the SQL checks</a></p></article>
-      <article><h3>Ask the trial database in plain English</h3><p>A connector that lets Claude look things up and never change them. The first thing I asked was who is missing a weight. A search for blanks says nobody, and the real answer is 24 people, because their rows were never there at all.</p><p><a class="go" href="https://github.com/maryclovers/trial-database-connector">Code for the connector</a></p></article>
-      <article><h3>Is the paperwork ready?</h3><p>A trial cannot open until its folder is complete, so this reads the folder first. It found 26 of 29 mistakes. <span class="y">It missed a leaflet with the wrong dose on it,</span> which is why a person still signs it off.</p><p><a class="go" href="https://github.com/maryclovers/trial-paperwork-checker">Code for the paperwork checker</a></p></article>
-    </div>
-  </section>
-
-  <section class="study" id="patients">
-    <h2 style="margin-bottom:1.1em">Patients and models</h2>
-    <div class="mix">
-      <article><h3>Warning a nurse before sepsis starts</h3><p>It learned in one hospital and I tested it in another. It warned about 35 in every 100 patients who got sepsis, usually 13 hours before, for about 1 false alarm a day. <span class="y">My first comparison flattered it, and the fair one cuts the lead in half.</span></p><p><a class="go" href="https://github.com/maryclovers/early-warning">Code for the early warning</a></p></article>
-      <article><h3>Who comes back to hospital?</h3><p>Does checking a diabetic patient's blood sugar history go with fewer of them coming back? In 69,962 patients it looked like it did, until I compared people who were alike. Then the gap could have been nothing. I wrote the plan before I looked.</p><p><a class="go" href="https://github.com/maryclovers/diabetes-readmissions">Code, plan and results</a></p></article>
-      <article><h3>A small model that keeps up with a big one</h3><p>A safety team has to sort thousands of side effects by part of the body. I trained a small model to do it on an ordinary computer and it got 400 out of 416 right. A big AI model got 394. <span class="y">That is too close to say mine won.</span></p><p><a class="go" href="https://github.com/maryclovers/side-effect-sorter">Code for the side effect sorter</a></p></article>
-    </div>
-  </section>
-
-  <section class="study" id="everyday">
-    <h2 style="margin-bottom:1.1em">The jobs nobody sees</h2>
-    <div class="mix">
-      <article><h3>Which carer did not turn up last night?</h3><p>A file of visits lands every night and by morning somebody needs to know who got missed. This loads it, checks it against the rota and puts the missed visits at the top. You can run it twice and nothing doubles.</p><p><a class="go" href="https://github.com/maryclovers/care-visit-pipeline">Code for the pipeline</a></p></article>
-      <article><h3>Someone's smartcard is locked again</h3><p>An IT desk types the same answers all day, so this finds the right guide, writes the reply and waits for a person to say yes. On 20 new problems it never picked a wrong guide. <span class="y">It also gave up on 6 it should have known.</span></p><p><a class="go" href="https://github.com/maryclovers/it-problem-helper">Code for the IT helper</a></p></article>
-      <article><h3>A parent wants to see the file</h3><p>10 requests to a made-up school, each one answered in time, with the rule I used and the letter I would send. The hardest one is saying no to a mum without telling her that her daughter said no.</p><p><a class="go" href="https://github.com/maryclovers/school-information-requests">Read the 10 requests</a></p></article>
-      <article><h3>Two pages for a minister</h3><p>Should NHS hospitals let AI write up doctors' notes? I say yes, with conditions. I also went to find out where the famous £658 million comes from, and it is one A&amp;E department.</p><p><a class="go" href="https://github.com/maryclovers/ai-scribe-briefing/blob/main/briefing.pdf">Read the briefing</a></p></article>
-    </div>
-  </section>
+  <ul class="cards" id="cards">
+    <li class="card" data-in="try"><h2>Medicines Rules Search</h2><p class="n"><b>33 of 45</b> questions answered with the right rule</p><p><span class="y">12 it did not find</span></p><div><a class="go" href="https://ask-the-medicines-rules.vercel.app" aria-label="Try it. Medicines Rules Search">Try it</a><a class="go" href="https://github.com/maryclovers/ask-the-medicines-rules" aria-label="Code. Medicines Rules Search">Code</a></div></li>
+    <li class="card" data-in="try"><h2>Medicines Quality Tracker</h2><p class="n"><b>212 packs</b> in a fridge that was too warm all night</p><div><a class="go" href="../quality-tracker/index.html" aria-label="Try it. Medicines Quality Tracker">Try it</a><a class="go" href="https://github.com/maryclovers/quality-problem-tracker" aria-label="Code. Medicines Quality Tracker">Code</a></div></li>
+    <li class="card" data-in="try"><h2>AI Security Test</h2><p class="n"><b>11 of 60</b> tricks broke my AI</p><p><span class="y">3 still work</span></p><div><a class="go" href="../break-my-ai/index.html" aria-label="Try it. AI Security Test">Try it</a><a class="go" href="https://github.com/maryclovers/break-my-own-ai" aria-label="Code. AI Security Test">Code</a></div></li>
+    <li class="card" data-in="try"><h2>Clinical Notes to Coded Records</h2><p class="n"><b>102 of 117</b> facts put on the right record</p><p><span class="y">14 sent to a person, 1 missed</span></p><div><a class="go" href="../notes-to-records/index.html" aria-label="Try it. Clinical Notes to Coded Records">Try it</a><a class="go" href="https://github.com/maryclovers/notes-to-records" aria-label="Code. Clinical Notes to Coded Records">Code</a></div></li>
+    <li class="card" data-in="try"><h2>Trial Data Entry System</h2><p class="n"><b>64 checks</b> for when a nurse types 98.6</p><div><a class="go" href="../trial-entry/index.html" aria-label="Try it. Trial Data Entry System">Try it</a><a class="go" href="https://github.com/maryclovers/trial-data-entry" aria-label="Code. Trial Data Entry System">Code</a></div></li>
+    <li class="card" data-in="try"><h2>Medicines Delivery Checker</h2><p class="n"><b>41 of 41</b> delivery mistakes stopped</p><p><span class="y">44 needless questions</span></p><div><a class="go" href="https://delivery-checker-one.vercel.app" aria-label="Try it. Medicines Delivery Checker">Try it</a><a class="go" href="https://github.com/maryclovers/delivery-checker" aria-label="Code. Medicines Delivery Checker">Code</a><a class="go" href="https://github.com/maryclovers/delivery-checker/blob/main/privacy/dpia.pdf" aria-label="Privacy check. Delivery mistakes stopped">Privacy</a></div></li>
+    <li class="card" data-in="try"><h2>Trial Patient Diary</h2><p class="n"><b>60 checks</b> on a diary that knows when to say ring 999</p><div><a class="go" href="../patient-diary/index.html" aria-label="Try it. Trial Patient Diary">Try it</a><a class="go" href="https://github.com/maryclovers/patient-diary" aria-label="Code. Trial Patient Diary">Code</a></div></li>
+    <li class="card" data-in="try"><h2>Trial Recruitment Forecast</h2><p class="n"><b>Under 1%</b> chance this trial finishes on time</p><div><a class="go" href="https://maryclovers.github.io/trial-recruitment/" aria-label="Try it. Trial Recruitment Forecast">Try it</a><a class="go" href="https://github.com/maryclovers/trial-recruitment-dashboard" aria-label="Code. Trial Recruitment Forecast">Code</a></div></li>
+    <li class="card" data-in="try"><h2>NHS Waiting List Dashboard</h2><p class="n"><b>39,791</b> still waiting in Hull, past 18 weeks</p><div><a class="go" href="../waiting-list/index.html" aria-label="Try it. NHS Waiting List Dashboard">Try it</a><a class="go" href="https://github.com/maryclovers/nhs-waiting-list" aria-label="Code. NHS Waiting List Dashboard">Code</a></div></li>
+    <li class="card" data-in="trials"><h2>Trial Report Section Writer</h2><p class="n"><b>62 of 64</b> trial results written up, every number traced</p><p><span class="y">Refuses fair sentences too</span></p><div><a class="go" href="../trial-report/index.html" aria-label="Read one. Trial Report Section Writer">Read one</a><a class="go" href="https://github.com/maryclovers/trial-report-writer" aria-label="Code. Trial Report Section Writer">Code</a></div></li>
+    <li class="card" data-in="trials"><h2>Trial Data Error Finder</h2><p class="n"><b>1,099</b> of 1,300 typing mistakes found</p><p><span class="y">201 missed</span></p><div><a class="go" href="../trial-data-checks/index.html" aria-label="Try it. Trial Data Error Finder">Try it</a><a class="go" href="https://github.com/maryclovers/trial-data-checks" aria-label="Code. Trial Data Error Finder">Code</a></div></li>
+    <li class="card" data-in="trials"><h2>Trial Data Checks in SQL</h2><p class="n"><b>1 more</b> mistake than my Python found</p><p><span class="y">My Python never looked for it</span></p><div><a class="go" href="https://github.com/maryclovers/trial-checks-sql" aria-label="Code. Trial Data Checks in SQL">Code</a></div></li>
+    <li class="card" data-in="trials"><h2>AI Connector for Trial Data</h2><p class="n"><b>24 people</b> missing a weight, when a search for blanks says 0</p><div><a class="go" href="https://github.com/maryclovers/trial-database-connector" aria-label="Code. AI Connector for Trial Data">Code</a></div></li>
+    <li class="card" data-in="trials"><h2>Trial Paperwork Checker</h2><p class="n"><b>26 of 29</b> mistakes found</p><p><span class="y">Missed a wrong dose</span></p><div><a class="go" href="https://github.com/maryclovers/trial-paperwork-checker" aria-label="Code. Trial Paperwork Checker">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Sepsis Early Warning Model</h2><p class="n"><b>13 hours</b> of warning, usually</p><p><span class="y">1 alarm in 10 was right</span></p><div><a class="go" href="https://github.com/maryclovers/early-warning" aria-label="Code. Sepsis Early Warning Model">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Brain Tumour Grade Classifier</h2><p class="n"><b>64 of 73</b> aggressive tumours caught</p><p><span class="y">9 missed</span></p><div><a class="go" href="https://github.com/maryclovers/tcga-glioma-grading" aria-label="Code. Brain Tumour Grade Classifier">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Breast Cancer Classifier</h2><p class="n"><b>35 of 35</b> malignant tumours caught</p><p><span class="y">54 cases is too few</span></p><div><a class="go" href="https://github.com/maryclovers/wbc-breast-cancer-classification" aria-label="Code. Breast Cancer Classifier">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Diabetes Readmission Study</h2><p class="n"><b>69,962</b> patients. No clear difference</p><div><a class="go" href="https://github.com/maryclovers/diabetes-readmissions" aria-label="Code. Diabetes Readmission Study">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Diabetes Readmission Study in R</h2><p class="n"><b>2 languages</b> and the second one caught my mistake</p><div><a class="go" href="https://github.com/maryclovers/readmissions-in-r" aria-label="Code. Diabetes Readmission Study in R">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Side Effect Sorting Model</h2><p class="n"><b>400 of 416</b> sorted by a small model</p><p><span class="y">A big one got 394, so too close to call</span></p><div><a class="go" href="https://github.com/maryclovers/side-effect-sorter" aria-label="Code. Side Effect Sorting Model">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Chest CT Report Generation</h2><p class="n"><b>0.1245</b> BLEU-4 with the scan</p><p><span class="y">0.1147 without it</span></p><div><a class="go" href="../dissertation.html" aria-label="Open. Chest CT Report Generation">Open</a><a class="go" href="https://github.com/maryclovers/chest-ct-report-generation" aria-label="Code. Chest CT Report Generation">Code</a></div></li>
+    <li class="card" data-in="patients"><h2>Brain MRI Image Processing</h2><p class="n"><b>41%</b> less noise in the scan</p><p><span class="y">Changed the scan most</span></p><div><a class="go" href="https://github.com/maryclovers/medical-image-processing" aria-label="Code. Brain MRI Image Processing">Code</a></div></li>
+    <li class="card" data-in="work"><h2>Clinic Phone Line Requirements</h2><p class="n"><b>60% to 80%</b> of calls answered, if one person moves first</p><p><span class="y">The clinic is made up</span></p><div><a class="go" href="https://github.com/maryclovers/clinic-phones/blob/main/pack.pdf" aria-label="Read. Clinic Phone Line Requirements">Read</a><a class="go" href="https://github.com/maryclovers/clinic-phones" aria-label="Code. Clinic Phone Line Requirements">Code</a></div></li>
+    <li class="card" data-in="work"><h2>Handwritten Rainfall Record Reader</h2><p class="n"><b>27,232</b> of 28,071 numbers read off old sheets</p><p><span class="y">2 sheets read a row out</span></p><div><a class="go" href="https://github.com/maryclovers/old-rain-sheets" aria-label="Code. Handwritten Rainfall Record Reader">Code</a></div></li>
+    <li class="card" data-in="work"><h2>Missed Care Visit Pipeline</h2><p class="n"><b>By morning</b> you know which carer did not turn up</p><div><a class="go" href="https://github.com/maryclovers/care-visit-pipeline" aria-label="Code. Missed Care Visit Pipeline">Code</a></div></li>
+    <li class="card" data-in="work"><h2>IT Helpdesk Assistant</h2><p class="n"><b>0 of 20</b> wrong guides picked</p><p><span class="y">Gave up on 6</span></p><div><a class="go" href="https://github.com/maryclovers/it-problem-helper" aria-label="Code. IT Helpdesk Assistant">Code</a></div></li>
+    <li class="card" data-in="work"><h2>School Information Requests</h2><p class="n"><b>10 requests</b> to a school, answered inside the deadline</p><div><a class="go" href="https://github.com/maryclovers/school-information-requests" aria-label="Read. School Information Requests">Read</a></div></li>
+    <li class="card" data-in="work"><h2>AI Note Writing Policy Briefing</h2><p class="n"><b>2 pages</b> for a minister. Should AI write doctors' notes?</p><div><a class="go" href="https://github.com/maryclovers/ai-scribe-briefing/blob/main/briefing.pdf" aria-label="Read. AI Note Writing Policy Briefing">Read</a></div></li>
+    <li class="card" data-in="work"><h2>Customer Spend and Churn Models</h2><p class="n"><b>R² 0.886</b> from the simplest model</p><div><a class="go" href="https://github.com/maryclovers/customer-behaviour-ml" aria-label="Code. Customer Spend and Churn Models">Code</a></div></li>
+    <li class="card" data-in="work"><h2>Vehicle Damage Image Classifier</h2><p class="n"><b>7,200</b> photos of damaged cars, sorted</p><p><span class="y">Most crack calls were wrong</span></p><div><a class="go" href="https://github.com/maryclovers/vehicle-damage-cnn" aria-label="Code. Vehicle Damage Image Classifier">Code</a></div></li>
+    <li class="card" data-in="work"><h2>Census Population Analysis</h2><p class="n"><b>1 census</b> cleaned before I trusted it</p><div><a class="go" href="https://github.com/maryclovers/census-demographic-analysis" aria-label="Code. Census Population Analysis">Code</a></div></li>
+    <li class="card" data-in="work"><h2>Personalised Event Invitations</h2><p class="n"><b>My birthday</b> and a private link for every guest</p><div><a class="go" href="https://github.com/maryclovers/personalised-invite-site" aria-label="Code. Personalised Event Invitations">Code</a></div></li>
+    <li class="card" data-in="work"><h2>Life HQ Dashboard</h2><p class="n"><b>Every day</b> I run my day from it</p><p><span class="y">One copy per person</span></p><div><a class="go" href="../life-hq/index.html" aria-label="Open. Life HQ Dashboard">Open</a></div></li>
+  </ul>
+  <p class="hint mid">Some use made-up data, and their pages say so.</p>
 </div>
-
-<section class="wrap bye" style="padding-top:0">
-  <p style="font-size:1.35rem;line-height:1.45;margin:0;max-width:44ch">Ask me about any of them. I am happy to open the code and walk you through it.</p>
+<section class="wrap bye" id="contact">
+  <h2>Ask me about any of them.</h2>
   <a class="mail" href="mailto:cakitoye@gmail.com">cakitoye@gmail.com</a>
   <ul class="links">
-    <li><a href="../">Back to the main page</a></li>
-    <li><a href="../cv/">Read my CV</a></li>
+    <li><a href="../cv/index.html">CV</a></li>
+    <li><a href="https://www.linkedin.com/in/cloversakitoye">LinkedIn</a></li>
     <li><a href="https://github.com/maryclovers">GitHub</a></li>
   </ul>
-  <p class="src">The school, the store, the care company, the IT desk and some of the trial paperwork are made up and say so. The trial data, the hospital data, the waiting lists and the public register are real and public, with names already removed.</p>
-  <p class="end">Clovers Akitoye, Hull. Updated December 2026.</p>
 </section>
 </main>
 <script src="../site.js"></script>

@@ -17,11 +17,9 @@ let chosen = null;      // null means the whole trust
 let order = "most";
 
 function words() {
-  const now = inTime(hull)[last], then = inTime(hull)[0], eng = inTime(DATA.england);
+  const now = inTime(hull)[last];
   document.getElementById("answer").textContent =
-    `In ${monthName(DATA.months[last])} there were ${n(hull.waiting[last])} waits on the list at Hull's hospitals, and ` +
-    `${n(hull.over_18_weeks[last])} of them had gone past 18 weeks. It is not getting better. A year ago ${then.toFixed(1)}% were still inside ` +
-    `18 weeks and now it is ${now.toFixed(1)}%, while England went from ${eng[0].toFixed(1)}% to ${eng[last].toFixed(1)}%.`;
+    `${n(hull.waiting[last])} waits. England is getting better. Hull is not.`;
   const facts = [
     [n(hull.over_18_weeks[last]), `past 18 weeks, ${signed(hull.over_18_weeks[last] - hull.over_18_weeks[0])} in a year`],
     [n(hull.over_52_weeks[last]), `past a whole year, ${signed(hull.over_52_weeks[last] - hull.over_52_weeks[0])} in a year`],

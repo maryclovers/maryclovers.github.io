@@ -208,8 +208,8 @@ function scan() {
     amount.to = amount.to ? 0 : 1;
     button.textContent = amount.to ? 'Take the scan away' : 'Put the scan back';
     read.innerHTML = amount.to
-      ? 'With the scan, the report scores <b>0.1245</b>.'
-      : 'With no scan at all, it still scores <b class="y">0.1147</b>.';
+      ? 'With the scan, my model scores <b>0.1245</b>.'
+      : 'With no scan at all, <b class="y">0.1147</b>.';
     go();
   });
   slider.addEventListener('input', () => { depth.to = +slider.value; depth.land(); sample(); draw(); });
@@ -232,42 +232,77 @@ function scan() {
 }
 
 /* 2. the roche drawing
-   documents on the left, an answer in the middle with each line tied to its
-   source, and a signature on the right. it shows the kind of work only. */
+   documents, then an answer with each line tied to its source. tap a line and the rest
+   steps back. nothing is signed until you sign it. it shows the kind of work only. */
 
 function thread() {
-  const svg = $('thread');
+  const svg = $('thread'), sign = $('sign');
   if (!svg) return;
-  const r = seeded(7), W = 1200, H = 430;
-  let back = '', front = '', ties = '';
+  let tall = null, picked = -1;
 
-  const page = (x, y, w, h, stroke = RULE) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${PAPER}" stroke="${stroke}" stroke-width="1.5"/>`;
-  const sheet = (x, y, tilt) => {
-    let s = `<g transform="translate(${x} ${y}) rotate(${tilt})">${page(0, 0, 176, 262)}`;
-    for (let i = 0; i < 13; i++)
-      s += `<path d="M20 ${30 + i * 17}h${Math.round(136 * (0.55 + 0.45 * r()))}" stroke="${PENCIL}" stroke-width="3" stroke-linecap="round"/>`;
-    return s + '</g>';
+  const page = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${PAPER}" stroke="${RULE}" stroke-width="1.5"/>`;
+  const name = (x, y, size) => `<path class="ink" pathLength="1" transform="translate(${x} ${y}) scale(${size})" d="M0 0c14-40 34-62 40-50s-22 52-10 52 24-40 34-40-6 34 6 34 16-28 26-28-2 26 10 24 14-60 26-62-14 60 0 62 20-24 32-24 4 18 18 16 18-14 34-20" fill="none" stroke="${INK}" stroke-width="${4 / size}" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+  function draw() {
+    const narrow = svg.clientWidth < 640;
+    if (narrow === tall) return;
+    tall = narrow;
+    const r = seeded(7);
+    const sheet = (x, y, w, h, tilt) => {
+      let s = `<g transform="translate(${x} ${y}) rotate(${tilt})">${page(0, 0, w, h)}`;
+      for (let i = 0; i < 13; i++) s += `<path d="M${w * 0.11} ${h * (0.115 + i * 0.065)}h${Math.round(w * 0.78 * (0.55 + 0.45 * r()))}" stroke="${PENCIL}" stroke-width="3" stroke-linecap="round"/>`;
+      return s + '</g>';
+    };
+    // where each line starts in the documents, and the row it ends on in the answer
+    const g = tall
+      ? { box: '0 0 400 600', docs: sheet(18, 34, 140, 200, -6) + sheet(126, 20, 140, 200, -1) + sheet(238, 24, 140, 200, 5), card: page(44, 284, 312, 296), from: [[48, 96], [146, 78], [262, 118], [166, 172]], run: 62, x: 74, y: 326, gap: 46, long: [210, 180, 220, 160] }
+      : { box: '0 0 1040 404', docs: sheet(16, 74, 176, 262, -7) + sheet(92, 58, 176, 262, -2) + sheet(178, 66, 176, 262, 4), card: page(560, 30, 440, 340), from: [[182, 122], [228, 180], [252, 232], [196, 292]], run: 84, x: 594, y: 84, gap: 52, long: [330, 280, 345, 250] };
+    let s = g.docs, card = g.card;
+    g.from.forEach(([x, y], i) => {
+      const ty = g.y + i * g.gap, end = x + g.run;
+      const curve = tall ? `M${x} ${y}C${x - 10} ${y + 170} -30 ${ty - 60} 46 ${ty}` : `M${end} ${y}C${end + 150} ${y} ${g.x - 170} ${ty} ${g.x - 32} ${ty}`;
+      s += `<g class="tie" data-i="${i}"><path d="M${x} ${y}h${g.run}" stroke="${BLUE}" stroke-width="7" stroke-linecap="round"/><path class="run" pathLength="1" d="${curve}" fill="none" stroke="${BLUE}" stroke-width="2.5"/></g>`;
+      card += `<g class="tie line" data-i="${i}" role="button" tabindex="0" aria-pressed="false" aria-label="Line ${i + 1} of the answer. Show its source."><rect x="${g.x - 24}" y="${ty - g.gap / 2}" width="${tall ? 300 : 420}" height="${g.gap}" fill="transparent"/><circle cx="${g.x}" cy="${ty}" r="8" fill="${BLUE}"/><path d="M${g.x + 28} ${ty - 7}h${g.long[i]}M${g.x + 28} ${ty + 8}h${g.long[(i + 2) % 4] * 0.6}" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/></g>`;
+    });
+    const low = tall ? 556 : 338;
+    svg.setAttribute('viewBox', g.box);
+    svg.innerHTML = s + card + `<path d="M${g.x} ${low}h${tall ? 252 : 372}" stroke="${PENCIL}" stroke-width="1.6"/>` + name(tall ? 90 : 640, low - 10, tall ? 0.72 : 0.82);
+    pick(picked);
+  }
+
+  const pick = i => {
+    picked = i;
+    svg.classList.toggle('one', i >= 0);
+    svg.querySelectorAll('.tie').forEach(t => {
+      t.classList.toggle('on', +t.dataset.i === i);
+      if (t.matches('.line')) t.setAttribute('aria-pressed', +t.dataset.i === i);
+    });
   };
-  back += sheet(16, 74, -7) + sheet(92, 58, -2) + sheet(178, 66, 4);
-
-  // four lines of the answer, each one tied back to a line in a document
-  const from = [[182, 122], [228, 180], [252, 232], [196, 292]];
-  from.forEach(([x, y], i) => {
-    const ty = 118 + i * 62;
-    back += `<path d="M${x} ${y}h84" stroke="${BLUE}" stroke-width="6" stroke-linecap="round"/>`;
-    ties += `<path d="M${x + 84} ${y}C${x + 190} ${y} ${380} ${ty} ${470} ${ty}" fill="none" stroke="${BLUE}" stroke-width="2.5"/>`;
-    front += `<circle cx="479" cy="${ty}" r="8" fill="${BLUE}"/>`
-      + `<path d="M506 ${ty - 6}h${[196, 172, 204, 150][i]}M506 ${ty + 8}h${[120, 150, 92, 128][i]}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  const tap = e => { const line = e.target.closest('.line'), i = line ? +line.dataset.i : -1; pick(i === picked ? -1 : i); };
+  svg.addEventListener('click', tap);
+  svg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(e); } });
+  sign.addEventListener('click', () => {
+    const signed = svg.classList.toggle('signed');
+    sign.textContent = signed ? 'Take it back' : 'Sign it off';
   });
-  const slip = page(446, 62, 296, 300);
+  new ResizeObserver(draw).observe(svg);
+  draw();
+  // the threads run across the first time you see it
+  new IntersectionObserver(([seen], watch) => { if (seen.isIntersecting) { svg.classList.add('seen'); watch.disconnect(); } }, { threshold: 0.35 }).observe(svg);
+}
 
-  // the person signs
-  const sign = `<path d="M742 212h128" stroke="${PENCIL}" stroke-width="2.5"/>${page(870, 92, 306, 240)}`
-    + `<path d="M902 132h170M902 156h232M902 180h140" stroke="${PENCIL}" stroke-width="3" stroke-linecap="round"/>`
-    + `<path d="M902 292h242" stroke="${PENCIL}" stroke-width="1.6"/>`
-    + `<path d="M916 280c14-40 34-62 40-50s-22 52-10 52 24-40 34-40-6 34 6 34 16-28 26-28-2 26 10 24 14-60 26-62-14 60 0 62 20-24 32-24 4 18 18 16 18-14 34-20" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H - 26}`);
-  svg.innerHTML = back + ties + slip + front + sign;
+/* pill switches. slide the white part to the one you pressed, then say which */
+function choose(id, then) {
+  const seg = $(id);
+  if (!seg) return;
+  const all = [...seg.children];
+  seg.addEventListener('click', e => {
+    const i = all.indexOf(e.target.closest('button'));
+    if (i < 0) return;
+    seg.style.setProperty('--i', i);
+    all.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    then(i);
+  });
 }
 
 /* 3. dots with whiskers. value, optional standard deviation, yellow if it fell short */
@@ -290,11 +325,6 @@ dots('bleu', 0.16, [0, 0.05, 0.1, 0.15], [
   { group: 'Med3D' }, { name: 'Real scan', v: 0.0936, sd: 0.0109 }, { name: 'Blank input', v: 0.1047, sd: 0.0319, short: 1 }
 ]);
 
-// customer-behaviour-ml, test set R squared
-dots('spend', 1, [0, 0.5, 1], [
-  { name: 'Linear regression', v: 0.886, dp: 3 }, { name: 'Neural network', v: 0.885, dp: 3, short: 1 }, { name: 'Random forest', v: 0.867, dp: 3, short: 1 }
-]);
-
 /* 4. glioma tablets. one tablet is one patient in the test set.
    73 with glioblastoma, 100 with lower-grade glioma. counts for each
    threshold come from the threshold table in tcga-glioma-grading. */
@@ -315,8 +345,8 @@ function tablets() {
     const [caught, alarms] = table[slider.value];
     fill('gbm', 73, 73 - caught);
     fill('lgg', 100, alarms);
-    $('gbmText').innerHTML = `<b>${caught}</b> of 73 glioblastomas caught, <b class="y">${73 - caught} missed</b>`;
-    $('lggText').innerHTML = `<b>${100 - alarms}</b> of 100 lower-grade patients cleared, <b class="y">${alarms} false alarms</b>`;
+    $('gbmText').innerHTML = `<b class="y">${73 - caught} of 73</b> aggressive tumours missed`;
+    $('lggText').innerHTML = `<b class="y">${alarms} of 100</b> false alarms`;
     $('thrNow').textContent = '0.' + slider.value;
     slider.setAttribute('aria-valuetext', `Threshold 0.${slider.value}`);
   };
@@ -324,44 +354,111 @@ function tablets() {
   show();
 }
 
-/* 5. smaller studies */
-
-// vehicle-damage-cnn. bar length is the number of test images, yellow is the share missed
-if ($('cars')) $('cars').innerHTML = [
-  ['Scratch', 470, 0.43], ['Dent', 416, 0.42], ['Glass shatter', 237, 0.94],
-  ['Lamp broken', 176, 0.76], ['Tyre flat', 107, 0.89], ['Crack', 34, 0.71]
-].map(([name, n, recall]) =>
-  `<div><span>${name}</span><u><i style="width:${n / 4.7 * recall}%"></i><i style="width:${n / 4.7 * (1 - recall)}%"></i></u></div>`).join('');
+/* 5. small things to play with */
 
 // medical-image-processing. white matter noise, standard deviation after each filter
-if ($('noise')) $('noise').innerHTML = [
-  ['Original', 5.30], ['Gaussian, 21% less', 5.30 * 0.79], ['Median, 32% less', 5.30 * 0.68], ['Bilateral, 41% less', 3.10]
-].map(([name, sd]) => {
-  const r = seeded(19);   // same noise each time, only the size of it changes
-  let d = 'M0 27';
-  for (let x = 3; x <= 480; x += 3) {
-    const n = (r() + r() + r() + r() - 2) * 1.73;
-    d += `L${x} ${(27 - n * sd * 2.1).toFixed(1)}`;
-  }
-  return `<div><svg viewBox="0 0 480 54" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${INK}" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><span>${name}</span></div>`;
-}).join('');
+if ($('noise')) {
+  const filters = [[5.30, 'A brain MRI, before.'], [5.30 * 0.79, '21% less noise.'], [5.30 * 0.68, '32% less noise.'], [3.10, '41% less noise.<br><span class="y">It changed the scan the most.</span>']];
+  const size = spring(filters[0][0]), r = seeded(19), wiggle = [];
+  for (let x = 0; x <= 480; x += 3) wiggle.push((r() + r() + r() + r() - 2) * 1.73);   // same noise, only the size changes
+  $('noise').innerHTML = `<path fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  const line = $('noise').firstChild;
+  const draw = () => line.setAttribute('d', 'M' + wiggle.map((n, i) => `${i * 3} ${(75 - n * size.x * 6).toFixed(1)}`).join('L'));
+  let last = 0, running = false;
+  const tick = now => {
+    size.step((now - last) / 1000); last = now;
+    running = Math.abs(size.to - size.x) > 0.01 || Math.abs(size.v) > 0.05;
+    if (!running) size.land();
+    draw();
+    if (running) requestAnimationFrame(tick);
+  };
+  choose('filters', i => {
+    size.to = filters[i][0];
+    $('noiseSay').innerHTML = filters[i][1];
+    if (still) { size.land(); draw(); }
+    else if (!running) { running = true; last = performance.now(); requestAnimationFrame(tick); }
+  });
+  draw();
+}
 
-// a dinner table. one place and one name card per guest
-if ($('post')) {
-  const r = seeded(8);
-  let s = `<path d="M0 4h620v112H0z" fill="none"/><path d="M0 118h620" stroke="${INK}" stroke-width="2.5"/>`;
-  for (let i = 0; i < 6; i++) {
-    const x = 54 + i * 102;
-    let name = `M${x - 27} 138`, left = x - 27;
-    while (left < x + 8 + r() * 16) {   // a scribble, different for each guest
-      const w = 5 + r() * 7, up = r() > 0.7 ? 24 : 9 + r() * 6;
-      name += `q${w * 0.3} ${-up} ${w * 0.55} ${-up * 0.35}t${w * 0.45} ${up * 0.35}`;
-      left += w;
-    }
-    s += `<circle cx="${x}" cy="58" r="40" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><circle cx="${x}" cy="58" r="27" fill="none" stroke="${INK}" stroke-width="1.4"/>`
-      + `<path d="M${x - 38} 104h76l5 50h-86z" fill="${PAPER}" stroke="${INK}" stroke-width="2"/><path d="${name}" fill="none" stroke="${INK}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;
+// delivery-checker. a made-up note with one wrong line. warfarin 1mg and 5mg is the mix-up i built it for
+if ($('note')) $('note').addEventListener('click', e => {
+  const row = e.target.closest('button');
+  if (!row || $('note').classList.contains('done')) return;
+  if (row.hasAttribute('data-wrong')) {
+    $('note').classList.add('done');
+    $('noteSay').innerHTML = 'Got it. My checker stopped 41 of 41.<br><span class="y">Plus 44 needless questions.</span>';
+  } else {
+    row.classList.remove('no'); void row.offsetWidth; row.classList.add('no');
+    $('noteSay').textContent = 'That one matches.';
   }
-  $('post').innerHTML = s;
+});
+
+// early-warning. about 1 alarm in 10 was right, in a hospital it had never seen
+if ($('alarms')) {
+  const real = Math.floor(Math.random() * 10);
+  let tries = 0;
+  $('alarms').innerHTML = Array.from({ length: 10 }, (_, i) => `<button type="button" aria-label="Alarm ${i + 1}"></button>`).join('');
+  $('alarms').addEventListener('click', e => {
+    const i = [...$('alarms').children].indexOf(e.target.closest('button'));
+    if (i < 0 || $('alarms').classList.contains('done') || e.target.className) return;
+    tries++;
+    e.target.className = i === real ? 'yes' : 'false';
+    if (i === real || tries === 5) {
+      $('alarms').children[real].className = 'yes';
+      $('alarms').classList.add('done');
+      $('alarmSay').innerHTML = 'It warns about 13 hours early.<br><span class="y">Only 1 alarm in 10 is right.</span>';
+    } else $('alarmSay').textContent = ['False alarm. Again.', 'False too.', 'And that one.', 'Now you know how a nurse feels.'][tries - 1];
+  });
+}
+
+// the strip of pictures. it is a normal scroller, the arrows just help it along
+document.querySelectorAll('.shelf').forEach(shelf => {
+  const strip = shelf.querySelector('.strip'), arrows = [...shelf.querySelectorAll('.arrows button')];
+  const ends = () => {
+    arrows[0].disabled = strip.scrollLeft < 8;
+    arrows[1].disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8;
+  };
+  arrows.forEach(a => {
+    a.innerHTML = `<svg viewBox="0 0 18 18" aria-hidden="true"><path d="${a.dataset.go < 0 ? 'M11.5 3l-6 6 6 6' : 'M6.5 3l6 6-6 6'}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    a.addEventListener('click', () => strip.scrollBy({ left: a.dataset.go * (strip.children[1].offsetLeft - strip.children[0].offsetLeft), behavior: still ? 'auto' : 'smooth' }));
+  });
+  strip.addEventListener('scroll', ends, { passive: true });
+  new ResizeObserver(ends).observe(strip);
+});
+
+// the years. every stop is in the page already, the slider picks which one you see
+if ($('path')) {
+  const stops = [...$('path').children], show = () => stops.forEach((li, i) => li.classList.toggle('now', i === +$('when').value));
+  $('when').addEventListener('input', show);
+  show();
+}
+
+// the projects page. pick a kind and the cards move to where they belong
+if ($('cards')) {
+  const kinds = [null, 'try', 'trials', 'patients', 'work'], cards = [...$('cards').children];
+  cards.forEach((c, i) => { c.style.viewTransitionName = 'card' + i; });
+  choose('pick', i => {
+    const sort = () => cards.forEach(c => { c.hidden = i > 0 && c.dataset.in !== kinds[i]; });
+    document.startViewTransition && !still ? document.startViewTransition(sort) : sort();
+  });
+}
+
+// camera safe mode, the small version
+if ($('safe')) $('safe').addEventListener('change', () => $('film').classList.toggle('safe', $('safe').checked));
+
+// the study. same rows, real scans or blank ones. mean over 3 seeds
+if ($('race')) {
+  const rows = [['ResNet-34', 0.1245, 0.1147], ['VGG-16', 0.1211, 0.0909], ['Med3D', 0.0936, 0.1047]];
+  $('race').innerHTML = rows.map(([name]) => `<div><span>${name}</span><u><i></i></u><b></b></div>`).join('');
+  const show = blank => [...$('race').children].forEach((row, k) => {
+    const v = rows[k][1 + blank];
+    row.querySelector('i').style.width = v / 0.14 * 100 + '%';
+    row.querySelector('b').textContent = v.toFixed(4);
+    row.classList.toggle('blank', !!blank);
+  });
+  choose('fed', show);
+  show(0);
 }
 
 // life hq. one day, left to right. the agent runs at the start of it, i read what it wrote later
@@ -383,17 +480,6 @@ if ($('day')) {
     + `<path d="M380 144h52M380 162h80M380 176h80M380 190h58M380 210h34" stroke="${INK}" stroke-width="3"/>`
     + `<path d="M0 237h600" stroke="${INK}" stroke-width="2.5"/>`;
   $('day').innerHTML = s;
-}
-
-/* 6. career line. start and end in years */
-
-if ($('years')) {
-  const from = 2017, to = 2027.2, pc = v => ((v - from) / (to - from) * 100).toFixed(2) + '%';
-  $('yr').innerHTML = Array.from({ length: 11 }, (_, i) => `<span style="left:${pc(from + i)}">${from + i}</span>`).join('');
-  document.querySelectorAll('.job').forEach(j => {
-    const [a, b] = j.dataset.span.split(' ').map(Number);
-    j.querySelector('.line').innerHTML = `<i style="left:${pc(a)};width:${((b - a) / (to - from) * 100).toFixed(2)}%"></i>`;
-  });
 }
 
 /* 7. the write-up page */
@@ -421,6 +507,13 @@ function pile(id, unique, seed) {
 pile('written', 99, 5);
 pile('generated', 3, 11);
 
+// the short page shows one pile at a time
+pile('pile', 99, 5);
+choose('who', i => {
+  pile('pile', i ? 3 : 99, i ? 11 : 5);
+  $('pileSay').innerHTML = i ? '<span class="y">3.4% are one of a kind.</span>' : '99.5% are one of a kind.';
+});
+
 /* 8. trial data checks (trial-data-checks repository)
    one patient's weight in lb, as published. the second value is the odd one. */
 
@@ -447,10 +540,9 @@ if ($('weights')) {
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.style.height = h + 'px';
     svg.innerHTML = s;
-    ask.innerHTML = jump || unlike
-      ? `At <b>${v} lb</b> I ask the hospital to check the original reading.`
-      : v === 172 ? `At <b>172 lb</b> it matches the visits around it, so I ask nothing.`
-      : `At <b>${v} lb</b> I ask nothing. <span class="y">If it is a slip, it gets through.</span>`;
+    ask.innerHTML = jump || unlike ? `${v} lb. I ask the hospital.`
+      : v === 172 ? '172 lb. Nothing to ask.'
+      : `<span class="y">${v} lb. A slip this small gets through.</span>`;
   };
   typed.addEventListener('input', draw);
   new ResizeObserver(draw).observe(svg);
@@ -466,10 +558,6 @@ const found = [
 ];
 if ($('found')) $('found').innerHTML = found.map(([name, n]) =>
   `<div><span>${name}</span><u><i style="width:${n}%"></i>${n < 100 ? `<i style="width:${100 - n}%"></i>` : ''}</u><b>${n}</b></div>`).join('');
-
-// the same score for the home page, next to what standard checks catch
-if ($('checked')) $('checked').innerHTML = [['My checks', 1099], ['Standard checks', 697]].map(([name, n]) =>
-  `<div><span>${name}</span><u><i style="width:${n / 13}%"></i><i style="width:${100 - n / 13}%"></i></u><b>${n.toLocaleString('en-GB')}</b></div>`).join('');
 
 /* 9. the menu. on a phone the links fold away behind one button */
 
@@ -512,5 +600,5 @@ if (parts.length) {
 document.addEventListener('touchstart', () => {}, { passive: true });
 
 scan();
-thread();
+if ($('thread')) thread();
 tablets();

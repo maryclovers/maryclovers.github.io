@@ -47,14 +47,19 @@
           "title": "Tested tools for health and trial teams",
           "where": "maryclovers.github.io/projects, 2026",
           "bullets": [
-            "Built 14 projects and published what each one found and where it fell short.",
+            "Built 23 projects and published what each one found and where it fell short.",
+            "Retrieval system for UK medicines rules, live at ask-the-medicines-rules.vercel.app. Embeddings, keyword search and a reranker over 110 MHRA pages put the right passage in the top 3 for 35 of 45 test questions, against 21 for keyword search alone.",
+            "Attacked an AI assistant with 60 tricks, including prompt injection. 11 worked, 3 still do after the guardrails, and the write-up says which ones.",
             "Delivery note checker, live at delivery-checker-one.vercel.app. It compares a photo of the note with the order and a person approves the stock. Stopped all 41 hidden mistakes on 50 new made-up notes.",
             "Read-only MCP connector that lets an AI assistant answer questions from a trial database. All 10 test answers matched a separate check.",
             "Fine-tuned a small medical language model (SapBERT) with LoRA on a CPU to sort side effects into 12 body systems. It got 400 of 416 unseen notes right, level with a large general model at 394.",
             "Sepsis early warning trained at one hospital and tested at another. At the same number of false alarms it warned about 43 in every 100 sepsis patients, against 36 for NEWS2.",
-            "Readmission study of 69,962 patients with diabetes. Wrote the plan first, balanced the groups with propensity weighting and found no clear difference.",
+            "Readmission study of 69,962 patients with diabetes, planned before the results and repeated in R, which caught a mistake in the Python version. No clear difference found.",
             "NHS waiting list dashboard for Hull from 13 months of public data, live at maryclovers.github.io/waiting-list. All 975 totals checked match the ones NHS England published.",
-            "Rewrote the clinical trial checks as 16 SQL queries, which agreed with the Python version on every question and found a duplicate visit it had missed."
+            "Quality problem tracker (deviations, CAPA, IQ, OQ and PQ) and a requirements pack for a clinic phone line with 12 user stories and 30 acceptance tests, both on made-up cases.",
+            "AI writer for the results section of a clinical study report. On 10 trials it had never seen it wrote up 62 of 64 results and all 667 numbers matched the public record.",
+            "Doctor's notes into coded FHIR records with SNOMED CT and LOINC. On 25 new made-up notes it recorded 102 of 117 facts, sent 14 to a person and recorded nothing wrong.",
+            "Data entry system for a public Alzheimer's trial protocol, with 32 forms, 64 edit checks and an audit trail, run on the real readings of 254 patients."
           ]
         },
         {
@@ -100,11 +105,11 @@
         },
         {
           "label": "Tools used in my projects",
-          "text": "SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, n8n, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, Excel, Playwright, OCR"
+          "text": "embeddings, vector search and reranking, FHIR, SNOMED CT, SQL, PostgreSQL, SQLite, ETL pipelines, MCP servers, n8n, FastAPI, REST APIs, Docker, GitHub Actions (CI/CD), Streamlit, R, ggplot2, Shiny, Excel, Playwright, OCR"
         },
         {
           "label": "AI governance and regulated work",
-          "text": "GxP, AI risk assessment, MHRA software as a medical device, UK GDPR, pharmacovigilance"
+          "text": "GxP, AI risk assessment, prompt injection testing, data protection impact assessment, MHRA software as a medical device, UK GDPR, pharmacovigilance"
         }
       ]
     },

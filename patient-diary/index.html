@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
@@ -6,15 +6,21 @@
 <title>Evening diary, a made-up trial | Clovers Akitoye</title>
 <meta name="description" content="A symptom diary for a made-up skin patch trial, built and tested the way a trial team would.">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:Inter;src:url(../fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--ink:#1d1d1f;--soft:#6e6e73;--paper:#fff;--card:#f5f5f7;--line:#f5f5f7;--yellow:#ffcc00;--blue:#0071e3;--font:-apple-system,BlinkMacSystemFont,Inter,"Helvetica Neue",Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.5 var(--font);letter-spacing:-.018em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
-main{max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.125rem/1.5 var(--font);letter-spacing:-.018em;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.bar{position:sticky;top:0;z-index:5;height:52px;display:flex;align-items:center;justify-content:space-between;padding-inline:max(20px,calc(50% - 580px));background:rgb(255 255 255/.78);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+.bar a{color:#0066cc;text-decoration:none;font-size:1.125rem;letter-spacing:-.018em;padding-block:12px}
+.bar a:first-child{color:#1d1d1f;font-weight:600;font-size:1.25rem;letter-spacing:-.022em;padding-block:10px}
+body{display:flex;flex-direction:column;min-height:100vh}
+.bar{order:-1}
+main{width:100%;max-width:34rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
 h1{font:650 2.4rem/1.08 var(--font);letter-spacing:-.033em;margin:.2em 0 .5em}
 h2{font:600 1.4rem/1.22 var(--font);letter-spacing:-.024em;margin:0 0 .6rem}
-.practice{background:var(--card);color:var(--soft);font-size:.875rem;padding:.6rem 1.25rem;text-align:center}
+.practice{background:var(--card);color:var(--soft);padding:.6rem 1.25rem;text-align:center}
 fieldset,.box{border:0;margin:0 0 1.75rem;padding:0;min-width:0}
 legend{font:600 1.4rem/1.22 var(--font);letter-spacing:-.024em;padding:0;margin-bottom:.3rem}
 .hint{margin:0 0 .7rem}
@@ -36,8 +42,10 @@ dl{margin:0 0 1.5rem}dt{margin-top:.8rem}dd{margin:0;font-weight:650;overflow-wr
 </style>
 </head>
 <body>
-<p class="practice" style="margin:0">Practice diary. The trial is made up and nothing you type leaves this phone.</p>
+<p class="practice" style="margin:0">Practice only. The trial is made up and nothing leaves your phone.</p>
 <main id="main" aria-live="off"></main>
+<!-- last in the page and first on the screen, so a keyboard lands on the diary first -->
+<header class="bar"><a href="../index.html">Clovers Akitoye</a><a href="../projects/index.html">All projects</a></header>
 <script src="diary.js"></script>
 </body>
 </html>
